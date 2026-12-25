@@ -59,8 +59,12 @@ svg.s{overflow:visible}
 details{background:var(--deep);border-radius:16px;padding:0 14px}summary{min-height:48px;display:flex;align-items:center;font-weight:800;cursor:pointer}
 summary::after{content:"+";margin-left:auto;font-size:24px}details[open] summary::after{content:"−"}
 .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:14px}.games button{min-height:48px;padding:6px 8px;font-size:15px;background:none;color:#fff;box-shadow:inset 0 0 0 2px #d9869a;overflow-wrap:anywhere}.games button[aria-pressed=true]{background:var(--mint);color:var(--ink);box-shadow:none}
-.inst summary{gap:12px;line-height:1.25;padding:8px 0}.inst img{width:40px;height:40px;border-radius:10px;flex:none}
-.inst ol{margin:0;padding:0 0 4px 22px}.inst li{margin:8px 0}.inst p,.inst h3{margin:0 0 10px}.inst h3{font-size:17px}.inst .tip{font-size:15px;padding-bottom:4px}.inst button{width:100%;margin-bottom:14px}.inst svg{width:20px;height:20px;vertical-align:-4px}
+.inst{background:var(--deep);border-radius:12px;font-size:14px;line-height:1.4;margin:-6px 0}
+.inst button{background:none;color:#fff;box-shadow:none;border-radius:12px;min-height:44px;padding:0;font-size:14px}.inst button:active{transform:none}
+.inst .top{display:flex;align-items:center}.inst .op{flex:1;display:flex;align-items:center;gap:8px;padding-left:8px;text-align:left}.inst img{width:26px;height:26px;border-radius:7px;flex:none}
+.inst .ar{width:18px;height:18px;flex:none;transition:transform .2s}.inst [aria-expanded=true] .ar{transform:rotate(180deg)}.inst .x{width:44px;flex:none;display:grid;place-items:center;opacity:.8}.inst .x svg{width:14px;height:14px}
+.inst .bd{padding:0 12px 10px}.inst .tabs{display:flex;gap:6px}.inst .tabs button{flex:1;border-bottom:3px solid transparent;border-radius:0}.inst .tabs [aria-pressed=true]{border-color:var(--lemon)}
+.inst ol{margin:8px 0 0;padding-left:20px}.inst li{margin:4px 0}.inst li svg{width:16px;height:16px;vertical-align:-3px}.inst #ib{width:100%;background:var(--lemon);color:var(--ink);margin-top:10px}
 .games.all{padding:0}.games.all button{display:flex;align-items:center;gap:8px;text-align:left;min-height:60px;background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--deep)}.games.all svg{width:38px;height:38px;flex:none}.games.all small{display:block;color:var(--red);font-size:13px}
 .adj{display:flex;gap:6px}.adj button{min-height:44px;width:44px;padding:0;background:#f0dfd0;box-shadow:none}
 .duel{position:fixed;inset:0;display:grid;grid-template-rows:1fr 1fr;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -232,11 +236,14 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();askInstall=e;const
 addEventListener('appinstalled',()=>{installed=true;askInstall=null;$('.inst')?.remove()});
 const installBox=()=>{
  if(installed||self!==top||navigator.standalone||matchMedia('(display-mode: standalone)').matches)return '';
- const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),andr=/Android/.test(ua);
+ const ua=navigator.userAgent,andr=/Android/.test(ua);
  const share='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9H6v12h12V9h-2M12 15V3M8.500 6L12 2.500 15.500 6"/></svg>';
- const I=`<ol><li>Abre esta página en <b>Safari</b>.</li><li>Toca <b>Compartir</b> ${share}. Si no lo ves, está dentro del botón de los tres puntos.</li><li>Baja y elige <b>Añadir a pantalla de inicio</b>.</li><li>Toca <b>Añadir</b>.</li></ol>`;
- const A=`<button id="ib" data-a="inst" ${askInstall?'':'hidden'}>Instalar ahora</button><ol><li>Abre esta página en <b>Chrome</b>.</li><li>Toca el menú de los <b>tres puntos</b>, arriba a la derecha.</li><li>Elige <b>Añadir a pantalla de inicio</b> o <b>Instalar aplicación</b>.</li><li>Confirma y listo.</li></ol>`;
- return `<details class="inst"><summary><img src="icons/icon-192.png?v=3" alt=""><span>Instala Primo Supremo como app en tu móvil</span></summary>${ios?I:andr?A:`<p>Abre esta página en el móvil y sigue estos pasos.</p><h3>En iPhone</h3>${I}<h3>En Android</h3>${A}`}<p class="tip">Tendrás la gamba en la pantalla de inicio y el juego a pantalla completa. Hace falta internet para jugar.</p></details>`;
+ try{if(localStorage.getItem('primo1-inst'))return ''}catch{}
+ const P1=(i,h)=>`<div data-os="${i}" ${(andr?1:0)==i?'':'hidden'}>${h}</div>`,ln=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${d}</svg>`;
+ return `<div class="inst"><div class="top"><button class="op" data-a="io" aria-expanded="false"><img src="icons/icon-192.png?v=3" alt=""><span>Instala Primo Supremo como app</span>${ln(' class="ar"><path d="M5 9l7 7 7-7"/>')}</button><button class="x" data-a="ix" aria-label="Cerrar">${ln('><path d="M4 4l16 16M20 4L4 20"/>')}</button></div>
+ <div class="bd" hidden><div class="tabs">${['iPhone','Android'].map((t,i)=>`<button data-a="it" data-v="${i}" aria-pressed="${(andr?1:0)==i}">${t}</button>`).join('')}</div>
+ ${P1(0,`<ol><li>Abre esta página en <b>Safari</b>.</li><li>Toca <b>Compartir</b> ${share} (a veces está en los tres puntos).</li><li>Elige <b>Añadir a pantalla de inicio</b>.</li></ol>`)}
+ ${P1(1,`<ol><li>Abre esta página en <b>Chrome</b>.</li><li>Toca los <b>tres puntos</b> de arriba.</li><li>Elige <b>Añadir a pantalla de inicio</b> o <b>Instalar aplicación</b>.</li></ol><button id="ib" data-a="inst" ${askInstall?'':'hidden'}>Instalar ahora</button>`)}</div></div>`;
 };
 function home(){
  const bulbs=Array.from({length:13},(_,i)=>{const x=i*50,y=22+16*Math.abs(Math.sin(i*1.05));return `<circle cx="${x}" cy="${y+9}" r="7" fill="${['#ffd43b','#ff7a59','#bfe8df'][i%3]}"/><circle cx="${x}" cy="${y+9}" r="15" fill="#fff" opacity=".12"/>`}).join('');
@@ -249,6 +256,9 @@ function home(){
  <div class="row seg">${['Todo','Videojuegos','De mesa'].map((t,i)=>`<button data-a="mode" data-v="${i}" aria-pressed="${mode()==i}">${t}</button>`).join('')}</div>
  <details><summary><span>Juegos activos: <span id="cnt">${live().length}</span> de ${Object.keys(G).length}</span></summary><div class="games">${Object.entries(G).map(([k,g],i)=>`<button data-a="tog" data-v="${i}" aria-pressed="${!P.off.includes(k)}">${g[0]}</button>`).join('')}</div></details>
  ${btn('go','Empezar','start')}`,{
+  io(_,b){const o=$('.inst .bd');o.hidden=!o.hidden;b.setAttribute('aria-expanded',!o.hidden)},
+  ix(){$('.inst').remove();try{localStorage.setItem('primo1-inst','1')}catch{}},
+  it(n){document.querySelectorAll('.inst [data-os]').forEach((x,i)=>x.hidden=i!=n);document.querySelectorAll('.inst .tabs button').forEach((x,i)=>x.setAttribute('aria-pressed',i==n))},
   async inst(){const e=askInstall;if(!e)return;askInstall=null;$('#ib').hidden=true;e.prompt()},
   less(){for(const k of['names','pts','turn'])P[k].pop();save();home()},
   more(){P.names.push('Primo '+(P.names.length+1));P.pts.push(0);P.turn.push(0);save();home()},
