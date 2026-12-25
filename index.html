@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Primo Supremo</title>
+<meta name="claude:search" content="Juego de grupo en español para 3 a 8 personas con un solo móvil que se pasa de mano en mano. Mezcla 34 minijuegos: sobre todo de hablar, actuar y moverse, como impostor, misiones secretas, mímica, subastas o debates absurdos, y también videojuegos arcade, como volar, apilar turrón, pong o carrera de dedos, con marcador y castigo final. Mantel rojo con comida navideña de dibujos animados. Party game para sobremesas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#c4183c;--deep:#8f0c2b;--ink:#2b0716;--lemon:#ffd43b;--paper:#fffaf2;--mint:#bfe8df}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:#fff;font:600 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Titan One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(40px,12vw,52px)}h2{font-size:34px}p{margin:0}
+button{font:800 17px/1.2 Nunito,sans-serif;color:var(--ink);background:var(--lemon);border:0;border-radius:16px;min-height:56px;padding:12px 18px;box-shadow:0 5px 0 #b98a00;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a00}
+button:disabled{opacity:.5}
+button.b{background:var(--deep);color:#fff;box-shadow:none;min-height:44px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+main{min-height:100%;max-width:560px;margin:auto;padding:20px 18px 28px;display:flex;flex-direction:column;gap:18px}
+.card{background:var(--paper);color:var(--ink);border-radius:24px;padding:22px}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.col{display:flex;flex-direction:column;gap:12px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
+.pick button{background:var(--paper);box-shadow:0 5px 0 var(--deep);padding:8px 4px;overflow-wrap:anywhere;font-size:15px}
+.pick button[aria-pressed=true]{background:var(--lemon)}
+.pick svg{display:block;width:60px;height:60px;margin:0 auto 4px}
+svg.s{overflow:visible}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{position:relative;margin:-20px calc(50% - 50vw) 0;height:190px;background:linear-gradient(#24103f,#5a1c56);overflow:hidden}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.gang{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;width:min(100%,540px);justify-content:center;padding:0 8px}
+.gang span{flex:0 1 104px;margin:0 -4px;animation:hop 1.6s ease-in-out infinite alternate}
+.gang span:nth-child(even){margin-top:18px;animation-delay:-.8s}
+.gang svg{width:100%;display:block}
+@keyframes hop{to{transform:translateY(-9px)}}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.names label{display:flex;align-items:center;gap:6px;background:var(--paper);border-radius:14px;padding:4px 8px}
+.names svg{width:36px;height:36px;flex:none}
+.names input{width:100%;border:0;background:none;color:var(--ink);font:800 16px Nunito,sans-serif;min-height:44px}
+.seg button{background:var(--deep);color:#fff;box-shadow:none;min-height:48px;padding:6px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.bar{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center}
+.bar svg{width:44px;height:44px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--red);margin-top:3px}
+.bar b{font:400 26px "Titan One",sans-serif}.bar small{color:var(--red);font-size:15px;font-weight:800}
+.stage{position:fixed;top:0;left:50%;transform:translateX(-50%);height:100%;touch-action:none;user-select:none;-webkit-user-select:none;outline:0}
+.start{position:sticky;bottom:14px;z-index:2}
+details{background:var(--deep);border-radius:16px;padding:0 14px}summary{min-height:48px;display:flex;align-items:center;font-weight:800;cursor:pointer}
+summary::after{content:"+";margin-left:auto;font-size:24px}details[open] summary::after{content:"−"}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:14px}.games button{min-height:48px;padding:6px 8px;font-size:15px;background:none;color:#fff;box-shadow:inset 0 0 0 2px #d9869a;overflow-wrap:anywhere}.games button[aria-pressed=true]{background:var(--mint);color:var(--ink);box-shadow:none}
+.adj{display:flex;gap:6px}.adj button{min-height:44px;width:44px;padding:0;background:#f0dfd0;box-shadow:none}
+.duel{position:fixed;inset:0;display:grid;grid-template-rows:1fr 1fr;touch-action:none;user-select:none;-webkit-user-select:none}
+.duel>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:var(--red)}
+.duel>div:first-child{transform:rotate(180deg);background:#24605c}
+.duel .big{font-size:76px}.duel svg{width:80px;height:80px}
+.duel .go{background:var(--lemon)!important;color:var(--ink)}
+.tr{position:relative;height:104px;margin:0 16px}
+.tr .rail{position:absolute;left:-16px;right:-16px;bottom:10px;height:30px;border-radius:15px;background:linear-gradient(90deg,#24605c,var(--mint),var(--lemon),#e8622c)}
+.tr .goal{position:absolute;bottom:4px;height:42px;width:16%;transform:translateX(-50%);background:var(--ink);border-radius:8px;opacity:.85}
+.tr .goal::after{content:"";position:absolute;left:calc(50% - 2px);top:-8px;bottom:-4px;width:4px;background:var(--red)}
+.tr span{position:absolute;bottom:34px;width:46px;transform:translateX(-50%)}.tr span svg{width:46px;display:block}
+.ends{display:flex;justify-content:space-between;gap:20px;font-weight:800}.ends>:last-child{text-align:right}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
+.bomb{width:min(62vw,250px);animation:shake .25s infinite alternate}
+@keyframes shake{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+</style>
+<main id="m"></main>
+<script>
+{
+const $=s=>document.querySelector(s),m=$('#m');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rnd=n=>Math.floor(Math.random()*n);
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* Personajes */
+const face=(y=52)=>`<g fill="#2b0716"><circle cx="41" cy="${y}" r="4.5"/><circle cx="59" cy="${y}" r="4.5"/></g><g fill="#fff"><circle cx="42.5" cy="${y-1.6}" r="1.6"/><circle cx="60.5" cy="${y-1.6}" r="1.6"/></g><path d="M43 ${y+8}q7 9 14 0z" fill="#2b0716"/><g fill="#ff5d73" opacity=".55"><circle cx="33" cy="${y+7}" r="4"/><circle cx="67" cy="${y+7}" r="4"/></g>`;
+const legs='<path d="M40 84v10h-6M60 84v10h6" fill="none" stroke="#2b0716" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+const body=[
+ // gamba
+ '<path d="M36 22Q14 2 6 20M44 18Q40-4 22 0" fill="none" stroke="#ffb199" stroke-width="3" stroke-linecap="round"/><path d="M30 44C28 20 74 12 80 44c5 26-10 44-30 44-9 0-16-4-16-10C44 78 32 62 30 44z" fill="#ff7a59"/><path d="M80 44c5 26-10 44-30 44-6 0-11-2-14-5 24 2 36-18 34-58 5 4 9 11 10 19z" fill="#e2502f"/><path d="M36 80L18 76l6 9-8 7 20-3z" fill="#ff9c7f"/><path d="M52 76q12 0 22-7M46 84q8 1 16-1" stroke="#c83f20" stroke-width="2.5" fill="none"/>',
+ // polvorón
+ '<path d="M20 34L6 24l4 16-6 12 16 2zM80 34l14-10-4 16 6 12-16 2z" fill="#fff" stroke="#e8d9c8" stroke-width="2"/><rect x="18" y="26" width="64" height="60" rx="22" fill="#fff"/><path d="M82 48v16a22 22 0 0 1-22 22H40c-8 0-14-4-18-9 30 6 48-8 50-46 6 4 10 10 10 17z" fill="#eadccc"/><path d="M19 38h63v7H18z" fill="#c4183c"/>',
+ // uva
+ '<path d="M50 24Q48 10 58 6" stroke="#6b4a1f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M52 18q18-16 28-2-14 12-28 2z" fill="#3f8f3a"/><ellipse cx="50" cy="56" rx="31" ry="33" fill="#b7d94c"/><path d="M74 35c16 26 0 54-24 54-10 0-19-5-25-13 30 6 48-12 49-41z" fill="#8fb52e"/><ellipse cx="34" cy="36" rx="7" ry="4" transform="rotate(-40 34 36)" fill="#eaf7b0"/>',
+ // croqueta
+ '<rect x="24" y="16" width="52" height="72" rx="26" fill="#d98a2b"/><path d="M76 42v20c0 16-12 26-26 26-9 0-17-4-22-11 26 4 40-16 38-54 6 5 10 11 10 19z" fill="#b2671a"/><g fill="#f4bd66"><circle cx="38" cy="28" r="3"/><circle cx="56" cy="24" r="2.5"/><circle cx="47" cy="36" r="2"/><circle cx="34" cy="74" r="2.5"/><circle cx="52" cy="79" r="3"/><circle cx="66" cy="38" r="2.5"/></g>',
+ // turrón
+ '<rect x="22" y="18" width="56" height="70" rx="6" fill="#f6e3bd"/><path d="M68 18h4a6 6 0 0 1 6 6v58a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6v-4h46z" fill="#dfc08a"/><g fill="#a8632c"><ellipse cx="34" cy="30" rx="6" ry="4" transform="rotate(30 34 30)"/><ellipse cx="58" cy="28" rx="6" ry="4" transform="rotate(-25 58 28)"/><ellipse cx="33" cy="74" rx="6" ry="4"/><ellipse cx="60" cy="76" rx="6" ry="4" transform="rotate(35 60 76)"/></g>',
+ // aceituna
+ '<ellipse cx="50" cy="55" rx="30" ry="33" fill="#7d8f2a"/><path d="M73 34c16 26 0 54-23 54-10 0-19-5-25-13 30 6 47-12 48-41z" fill="#5c6b18"/><ellipse cx="50" cy="27" rx="11" ry="6" fill="#d8322a"/>',
+ // mandarina
+ '<path d="M50 28q12-20 28-12-8 16-28 12z" fill="#2f8a45"/><circle cx="50" cy="57" r="32" fill="#ff9a1f"/><path d="M73 35c18 26-2 54-23 54-11 0-20-5-26-13 30 6 48-12 49-41z" fill="#e67400"/>',
+ // bombón
+ '<path d="M20 60C20 14 80 14 80 60z" fill="#6b3420"/><path d="M80 60c0-18-9-30-20-33 6 10 6 22 4 33z" fill="#4a2012"/><path d="M36 32q14 10 28-2" stroke="#f6e3bd" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M16 58l7 30h54l7-30-8 5-8-5-9 5-9-5-9 5-9-5-8 5z" fill="#ffd43b"/>'];
+const spr=i=>`<svg class="s" viewBox="0 0 100 100" aria-hidden="true">${legs}${body[i%8]}${face(i%8==7?48:53)}</svg>`;
+
+/* Contenido */
+const IMP=`Comida: Croquetas|Tortilla de patatas|Polvorones|Sushi|Pulpo|Pizza con piña|Churros|Kebab
+Sitio: Aeropuerto|Gimnasio|Ikea|Casa de los abuelos|Discoteca|Sala de espera|Camping|Boda
+Objeto: Mando de la tele|Aspiradora|Paraguas|Sujetavelas|Cargador del móvil|Tupper|Papel higiénico|Maleta
+Animal: Pingüino|Gaviota|Perezoso|Mosquito|Caracol|Gato|Pulpo gigante|Cabra
+Plan: Cena de empresa|Karaoke|Amigo invisible|Mudanza|Primera cita|Escape room|Excursión al monte|Resaca
+Oficio: Socorrista|Dentista|DJ|Camarero|Influencer|Mago|Árbitro|Peluquera`.split('\n').flatMap(l=>{const [c,w]=l.split(': ');return w.split('|').map(x=>[c,x])});
+const BOM=`Excusas para no ir a una cena|Cosas que dice tu abuela|Marcas de coches|Cosas que hay en un baño|Canciones de verano|Motivos para dejar un grupo de WhatsApp|Dulces de Navidad|Regalos malísimos|Cosas que haces en el trabajo sin trabajar|Series que todo el mundo ha visto|Cosas que se pierden siempre|Quesos|Palabras para decir «borracho»|Cosas que llevarías a una isla desierta|Países con playa|Frases de una ruptura|Juegos de cuando éramos pequeños|Cosas que hueles antes de ver|Personajes de dibujos de la infancia|Cosas que nunca hay que decir en una boda|Ingredientes de pizza|Ciudades europeas|Motes cariñosos|Cosas que cuestan menos de un euro|Famosos con bigote|Cosas que haría un gato si tuviera dinero|Villancicos|Apps del móvil|Cosas que dan vergüenza ajena|Nombres de perro|Cosas pegajosas|Frases de una entrevista de trabajo|Verduras|Cosas que hay en el bolso de una madre`.split('|');
+const SEN=`acabaría en un reality|sobreviviría menos en un apocalipsis zombi|se colaría en una boda sin conocer a nadie|contesta al WhatsApp tres días después|lloraría con un anuncio de la tele|se haría viral por accidente|montaría una secta sin querer|perdería el móvil teniéndolo en la mano|se quedaría dormido en su propia fiesta|adoptaría siete gatos|llegaría tarde a su propia boda|se gastaría el sueldo en una tontería el día 1|ganaría una discusión sin tener razón|se comería el último trozo sin preguntar|se apuntaría a un maratón y no iría|sería peor compañero de piso|haría de villano en una película|se perdería con el GPS puesto|se iría a vivir a otro país mañana mismo|contaría el final de una serie|saludaría a alguien que no le estaba saludando|abriría un bar ruinoso|se ofendería jugando a este juego|tiene el historial de búsqueda más raro|se reiría en el peor momento|mandaría una captura a la persona de la captura|se haría pasar por enfermo para no ir a un plan|acabaría siendo el tío raro de las cenas|sabe más cotilleos de la familia|mentiría mejor en un interrogatorio|se haría un tatuaje del que se arrepentiría|hablaría con las plantas|sería alcalde del pueblo|era más insoportable de pequeño|se aprendería una coreografía entera en secreto|pediría perdón a una silla`.split('|');
+const TER=`Da pereza;Da la vida|Regalo horrible;Regalo perfecto|Muy de pobre;Muy de rico|Aburrido;Emocionante|No se lo contaría a mi madre;Se lo contaría en la cena|Comida mala;Comida de dioses|Inofensivo;Peligrosísimo|Pasado de moda;Lo más moderno|Superpoder inútil;Superpoder tremendo|Fácil de hacer;Imposible de hacer|Da igual;Motivo de ruptura|Nada sexy;Muy sexy|Huele fatal;Huele a gloria|Infravalorado;Sobrevalorado|Se hace en privado;Se hace en público|Barato;Carísimo|Mal plan de domingo;Planazo de domingo|Muy normal;Rarísimo|Silencioso;Escandaloso|Cosa de niños;Cosa de viejos|Mala excusa;Excusa perfecta|Mal nombre para un perro;Gran nombre para un perro`.split('|');
+const CAS=`Recoge la mesa sin rechistar.|Manda un audio cantando un villancico al grupo de la familia.|Habla con acento inventado durante 10 minutos.|Hace un brindis solemne en honor al ganador o ganadora.|Imita a un miembro de la familia hasta que lo adivinéis.|Sirve a toda la mesa la próxima ronda, de lo que sea.|Baila 30 segundos la canción que elija el grupo.|Cuenta la anécdota más vergonzosa que se pueda contar.|Llama «majestad» a quien ha ganado el resto de la noche.|Posa para la foto que diga el grupo.`.split('|');
+const TAB=`Suegra: madre, pareja, familia|Croqueta: jamón, freír, bechamel|Resaca: alcohol, beber, cabeza|Tinder: ligar, app, cita|Ikea: muebles, sueco, montar|Siesta: dormir, tarde, sofá|Papá Noel: Navidad, regalos, barba|Hacienda: dinero, impuestos, renta|Selfie: foto, móvil, cámara|Vecino: casa, edificio, lado|Paella: arroz, Valencia, marisco|Autobús: transporte, conductor, parada|Boda: casarse, novia, anillo|Dentista: dientes, muela, boca|Lotería: suerte, premio, número|Karaoke: cantar, micrófono, canción|Gimnasio: deporte, pesas, músculo|Bigote: pelo, cara, afeitar|Wifi: internet, contraseña, conexión|Playa: arena, mar, sol|Fantasma: miedo, muerto, sábana|Lunes: día, semana, trabajo|Calvo: pelo, cabeza, calva|Turrón: Navidad, almendra, dulce|Mudanza: casa, cajas, piso|Drácula: vampiro, sangre, colmillos|Tortilla: huevo, patata, cebolla|Abuela: madre, familia, mayor|Discoteca: bailar, música, noche|Mosquito: picar, insecto, verano|Polvorón: Navidad, seco, dulce|Aeropuerto: avión, volar, viaje|Uvas: Nochevieja, campanadas, fruta|Cuñado: hermana, familia, marido|Pijama: dormir, ropa, cama|Flamenco: bailar, Andalucía, rosa`.split('|').map(x=>x.split(': '));
+const MIM=`Poner una funda nórdica|Un pingüino enamorado|Aparcar en un sitio enano|Pelar gambas con elegancia|Montar un mueble y que sobren piezas|Buscar cobertura|Un DJ muy motivado|Hacer pis en un baño asqueroso|Un flamenco con sueño|Comerse las uvas y atragantarse|Llevar tacones por primera vez|Un robot aspirador|Matar un mosquito de noche|Abrir un regalo que no te gusta|Conducir con tu suegra detrás|Un astronauta al que le pica la nariz|Hacer yoga sin tener ni idea|Pasear a un perro enorme|Una gallina en una entrevista de trabajo|Depilarse con cera|Andar sobre hielo|Un camarero con demasiados platos|Salir de una piscina sin escalera|Sacar un jersey atascado en la cabeza|Un torero cobarde|Peinar a un león|Bailar en una boda después de cuatro copas|Hacer autostop|Un gato tirando cosas de la mesa|Abrir un bote imposible|Bañarse en el Cantábrico|Un influencer grabando su comida|Doblar una sábana bajera|Despertar a un adolescente`.split('|');
+const TAR=`Macarena|Despacito|Campana sobre campana|Los peces en el río|El tamborilero|Bohemian Rhapsody|We Will Rock You|La Bamba|Aserejé|Waka Waka|Bailando|La Flaca|Rosas|Mi gran noche|Paquito el Chocolatero|Cumpleaños feliz|Dancing Queen|Billie Jean|Thriller|Seven Nation Army|All I Want for Christmas Is You|Last Christmas|La Marcha Imperial|El himno de la Champions|Y viva España|Eva María|Un beso y una flor|La Lambada|Danza Kuduro|Gasolina|Hips Don't Lie|Saturday Night|Barbie Girl|Livin' la vida loca|Color esperanza|Feliz Navidad|Jingle Bells|Noche de paz|Wannabe|Cuéntame`.split('|');
+const TRO=`V|Los pulpos tienen tres corazones.|Dos mueven la sangre por las branquias y otro por el resto del cuerpo.
+V|Los wombats hacen la caca en forma de cubo.|Es cosa de cómo se estira su intestino.
+V|En Lugo hay un sitio llamado Villapene.|Está en el municipio de Cospeito.
+V|El animal nacional de Escocia es el unicornio.|Lleva siglos en su escudo.
+V|Un día en Venus dura más que un año en Venus.|Gira sobre sí mismo más despacio de lo que da la vuelta al Sol.
+V|Un plátano es una baya, y una fresa no.|Botánicamente es así, aunque suene fatal.
+V|Nintendo empezó vendiendo cartas.|Fue en 1889, mucho antes de Mario.
+V|El ketchup llegó a venderse como medicina.|Pasó en Estados Unidos en la década de 1830.
+V|Cleopatra vivió más cerca de la llegada a la Luna que de la construcción de la Gran Pirámide.|La pirámide ya tenía unos 2.500 años.
+V|Los koalas tienen huellas dactilares.|Y se parecen mucho a las humanas.
+V|El creador del bote de Pringles fue enterrado en parte dentro de uno.|Sus hijos metieron allí parte de sus cenizas.
+V|La Torre Eiffel crece en verano.|El calor dilata el hierro unos centímetros.
+V|Australia es más ancha que la Luna.|Unos 4.000 km frente a los casi 3.500 de diámetro de la Luna.
+V|La Universidad de Oxford es más antigua que el Imperio azteca.|Ya había clases en Oxford hacia 1096.
+F|La Gran Muralla china se ve a simple vista desde la Luna.|Es larguísima, pero demasiado estrecha.
+F|Los toros se enfadan al ver el color rojo.|No distinguen bien el rojo. Les provoca el movimiento.
+F|Los murciélagos son ciegos.|Todos ven, y algunos muy bien.
+F|Solo usamos el 10 % del cerebro.|Lo usamos entero, aunque a veces no lo parezca.
+F|Los camellos guardan agua en las jorobas.|Guardan grasa.
+F|Los avestruces esconden la cabeza bajo tierra cuando tienen miedo.|Corren, se tumban o dan patadas.
+F|Los flamencos nacen de color rosa.|Nacen grises. El rosa les viene de lo que comen.
+F|Los vikingos llevaban cascos con cuernos en la batalla.|Es un invento popularizado en el siglo XIX.
+F|Un chicle tragado tarda siete años en salir.|Sale a los pocos días, como casi todo.
+F|Einstein suspendía matemáticas.|Se le daban de maravilla desde pequeño.
+F|Los peces de colores tienen tres segundos de memoria.|Recuerdan cosas durante meses.
+F|Un rayo nunca cae dos veces en el mismo sitio.|Los rascacielos reciben varios al año.
+F|Napoleón era bajísimo.|Tenía una estatura normal para su época.`.split('\n').map(x=>x.split('|'));
+const CON=`Un mes sin móvil;Un mes sin ducharte|Hablar siempre gritando;Hablar siempre susurrando|Vivir sin queso;Vivir sin chocolate|Saber cuándo morirás;Saber cómo morirás|Cena con tu ex;Cena con tu jefe|Que lean tus chats;Que vean tu galería|Playa siempre;Montaña siempre|Ser famoso y pobre;Ser rico y anónimo|Volar muy despacio;Ser invisible diez segundos al día|Madrugar siempre;Trasnochar siempre|Vivir con tus padres;Vivir con seis desconocidos|Viajar al pasado;Viajar al futuro|Perder el gusto;Perder el olfato|Karaoke sobrio;Bailar en la oficina|No volver a reír;Reírte siempre en los funerales|Llegar una hora antes a todo;Llegar media hora tarde a todo|Tener cola;Tener orejas de elfo|Dormir en el coche;Dormir en una tienda con lluvia|Contar un secreto tuyo;Contar uno de la familia|Un tatuaje elegido por el grupo;Un corte de pelo elegido por el grupo|Navidad todos los meses;Navidad nunca más|Ganar siempre los juegos;Ganar siempre las discusiones|Comer solo frío;Comer solo caliente|Un viaje sin planes;Un viaje con Excel`.split('|');
+const REL=`Algo de comer|Un nombre de persona|Una ciudad o un pueblo|Un animal|Una marca|Algo que hay en esta casa|Una profesión|Una persona famosa|Una prenda de ropa|Una película o serie|Algo que llevas de viaje|Un país|Algo que se hace en Navidad|Una parte del cuerpo|Algo que da asco|Un grupo o cantante|Algo que huele bien|Una excusa|Algo que cabe en un bolsillo|Algo que haría un cuñado`.split('|');
+const L=t=>t.split('|');
+const PER=L(`Papá Noel|Una suegra|Drácula|Un camarero de chiringuito|La Mona Lisa|Un astronauta|El Ratoncito Pérez|Un árbitro|Caperucita Roja|Un cuñado|Don Quijote|Una gaviota ladrona|Cleopatra|Un torero|Sherlock Holmes|El monstruo del armario|Un socorrista|Robin Hood|Un repartidor|Frankenstein|Una monja|Un pirata|La tele de casa|Un pavo en Nochebuena|Cupido|Un vecino ruidoso|La Cenicienta|Un influencer|El Yeti|Una croqueta`);
+const MAL=L(`Me voy a una isla desierta y me llevo…|En la cena de Nochebuena había…|En el maletero de mi coche hay…|Para sobrevivir a una boda necesito…|Me ha tocado la lotería y me compro…|En casa de la abuela siempre hay…|En el bolso de una espía hay…|Para montar un bar hacen falta…|En mi nevera, caducado, hay…|A los Reyes les he pedido…`);
+const OBJ=L(`algo más viejo que tú|algo que huela raro|algo de color verde|algo que no sea tuyo ni de quien está a tu lado|algo que haga ruido|algo con un número escrito|algo que se pueda doblar|algo redondo que no sea comida|algo que nadie sepa para qué sirve|algo de la cocina que empiece por C|algo más pequeño que una uña|algo que dé suerte|algo con la cara de alguien|algo suave|algo que regalarías a tu peor enemigo|algo que se pueda usar de sombrero|algo navideño|algo de otro país|dos cosas exactamente iguales|algo que brille|algo que cueste menos de un euro|algo que te daría vergüenza llevar por la calle`);
+const DIB=L(`Un camello en patinete|La persona que tienes a la derecha|Papá Noel atascado en la chimenea|Un pulpo tocando la batería|Tu propia cara|Una boda de croquetas|Un caballo visto de frente|Un dinosaurio en el dentista|La cena de esta noche|Una bicicleta|Un gato enfadado con el mundo|Un cerdo volando sobre la Torre Eiffel|Una abuela haciendo surf|Un cangrejo en la oficina`);
+const SUB=L(`dulces de Navidad|países de África|marcas de coche|quesos|series de televisión|animales con cuatro letras|cosas que hay en un baño|capitales del mundo|tipos de pasta|instrumentos musicales|ríos|personajes de Disney|deportes con pelota|razas de perro|villancicos|cosas amarillas|verbos que empiecen por M|frutas|partes del cuerpo|provincias españolas|sabores de helado|marcas de ropa|insectos y bichos|nombres de más de nueve letras|superhéroes|elementos químicos`);
+const COL=L(`berenjena|submarino|notario|flotador|mayordomo|alcachofa|trombón|dinosaurio|peluquín|cemento|paracaídas|ventrílocuo|mejillón|termostato|catapulta|pantufla|obispo|xilófono|grapadora|babuino|lavavajillas|cactus|pergamino|chistera|trampolín`);
+const ANE=L(`el peor viaje de tu vida|una cita desastrosa|algo que rompiste de pequeño|tu primer trabajo|la vez que más vergüenza has pasado|una bronca de tus padres|una noche que se fue de las manos|un regalo que no olvidas|un susto tremendo|una boda a la que fuiste|tu peor profesor o profesora|unas vacaciones en familia`);
+const DEB=L(`Tortilla con cebolla;Tortilla sin cebolla|Los Reyes Magos molan más;Papá Noel mola más|Ducharse por la mañana;Ducharse por la noche|Los calcetines con chanclas son elegantes;Los calcetines con chanclas son delito|Es mejor ser gato;Es mejor ser perro|La piña en la pizza es un avance;La piña en la pizza es un crimen|Hay que abolir los lunes;Hay que abolir los domingos|El papel higiénico cuelga por delante;El papel higiénico cuelga por detrás|Es mejor llegar tarde;Es mejor llegar pronto|Los polvorones están infravalorados;Los polvorones son arena|Los audios de cinco minutos son arte;Los audios de cinco minutos son violencia|El invierno es superior;El verano es superior|El sofá es para dormir;El sofá es para sentarse|Los humanos deberíamos hibernar;Dormir es perder el tiempo|Una croqueta es comida;Una croqueta es un sentimiento`);
+const MEN=L(`Un dulce de Navidad|Un color|Una ciudad de vacaciones|Un número del 1 al 10|Un animal de granja|Algo que hay en una playa|Un sabor de helado|Una cosa que se pierde|Una marca de coche|Un ingrediente de pizza|Un superhéroe|Algo que lleva Papá Noel|Un deporte|Un insecto|Una excusa para llegar tarde|Un mueble|Una fruta|Algo de una boda|Una app del móvil|Un país frío|Un regalo típico para un padre|Algo que da miedo|Una bebida|Alguien de la familia que no esté aquí`);
+const PUM=[['Contad en círculo desde 1. Los múltiplos de 7 y los números que llevan un 7 se cambian por «¡pum!».','1, 2, 3, 4, 5, 6, ¡pum!, 8…'],['Contad en círculo desde 1. Los múltiplos de 3 se cambian por «¡gamba!» y los de 5 por «¡turrón!».','1, 2, ¡gamba!, 4, ¡turrón!, ¡gamba!…'],['Contad hacia atrás desde 60, en círculo. Los números que acaban en 5 se cambian por una palmada.','58, 57, 56, palmada, 54…'],['Contad en círculo desde 1. En cada múltiplo de 4 se dice «¡pum!» y cambia el sentido.','1, 2, 3, ¡pum!, y vuelta atrás: 5, 6, 7, ¡pum!…'],['Decid el abecedario en círculo. En las vocales, en vez de la letra, hay que decir un nombre que empiece por ella.','Ana, B, C, D, Elena…']];
+const FRA=L(`¿Has sacado tú la basura?|Mañana vienen mis padres a comer.|No queda jamón.|Creo que te has dejado la luz encendida.|El gato me está mirando.|Yo solo he venido a por mi abrigo.|Este niño se parece mucho a ti.|Ha llegado un paquete a tu nombre.|Otra vez lentejas.|Ya hablaremos tú y yo.|Se ha acabado el papel higiénico.|He soñado contigo.|Siéntate, que tengo que contarte una cosa.|Pues a mí me gusta más sin sal.`);
+const EMO=L(`Enamoradísimo|Con mucha sospecha|Aguantándose el pis|Como un locutor de fútbol|Con envidia|Como en un tráiler de miedo|Al borde del llanto|Como una azafata de avión|Con asco|Como un político en campaña|Muerto de sueño|Como una abuela orgullosa|Con culpa|Como un villano|Con mucho frío|Como un vendedor de teletienda|Con resaca|Como quien cuenta un secreto|Muy ofendido|Como un monitor de zumba`);
+const RET=L(`Aguantad a la pata coja con los ojos cerrados. Gana quien dure más.|Mirada fija por turnos, en parejas. Quien parpadea o se ríe, fuera.|Decid «tres tristes tigres tragaban trigo en un trigal» tres veces seguidas. Gana quien lo haga más rápido y sin fallos.|Lanzad una servilleta hecha bola a un vaso, tres tiros cada uno. En caso de empate, muerte súbita.|Poned una cuchara colgando de la nariz. Gana quien la aguante más tiempo.|Haced la mejor imitación de un animal. Gana quien reciba más aplausos.|Construid la torre más alta con lo que tengáis en la mesa, sin cristal. Tenéis un minuto.|Brazos en cruz sin bajarlos. Gana quien aguante más.|Cantad la misma nota sin parar. Gana la nota más larga.|Haced girar una moneda sobre la mesa. Gana la que tarde más en caer.|Escribid vuestro nombre con la mano mala. Gana la letra más bonita, a votación.|Piedra, papel o tijera en eliminatorias. Quien pierde, se convierte en animador.`);
+const RIS=L(`Puedes contar chistes malísimos.|Solo valen ruidos y caras, nada de palabras.|Hablad solo de cosas muy serias.|Solo vale imitar a gente de la familia.|Todo se dice susurrando.|Solo vale bailar.`);
+const MIS=L(`Consigue que alguien te traiga algo de beber sin pedirlo directamente.|Haz que alguien diga «qué vergüenza».|Cuela la palabra «berenjena» en tres conversaciones.|Choca los cinco con todo el mundo sin que nadie pregunte por qué.|Convence a alguien de una mentira inofensiva y confiésala al final.|Consigue que alguien cante, aunque sea un segundo.|Haz que otra persona te haga un cumplido.|Brinda por algo absurdo y que todo el mundo brinde contigo.|Consigue que alguien imite a una persona de la familia.|Llama a alguien por otro nombre tres veces sin que te corrija.|Copia los gestos de una persona durante un buen rato sin que lo note.|Haz que alguien cambie de sitio.|Consigue que alguien cuente una anécdota de cuando erais pequeños.|Termina cinco frases con «como decía mi abuelo».|Haz que alguien te enseñe una foto.|Consigue que dos personas discutan por una tontería.`);
+const G={
+ imp:['El impostor',0,'Todos veis la misma palabra secreta menos una persona. Por turnos, decid una sola palabra relacionada. Dad dos vueltas y votad quién disimula.','Si lo pilláis: +1 cada uno. Si se escapa: +3 para el impostor.'],
+ bom:['La bomba',3,'Sale una categoría. Di algo que encaje, sin repetir, y pasa el móvil corriendo. Nadie sabe cuándo explota.','+1 para todos menos para quien la tenga en la mano.'],
+ sen:['Todos señaláis',1,'Sale una pregunta sobre vosotros. A la de tres, señalad todos a la vez. Hay 3 preguntas.','+1 para quien haya señalado a la persona más votada.'],
+ ter:['El termómetro',6,'Una persona ve un punto secreto entre dos extremos y da una pista. El resto coloca su muñeco donde cree que está.','+2 para quien más se acerque, y +2 para quien dio la pista si alguien cae en la zona.'],
+ due:['Duelo de reflejos',2,'Dos personas, el móvil plano en medio. Toca tu mitad cuando ponga «¡YA!». Si tocas con otra palabra, pierdes el punto. Al mejor de 3.','+2 para quien gane el duelo.'],
+ tab:['Palabra prohibida',4,'Alguien describe palabras durante 60 segundos sin decir ninguna de las prohibidas. El resto adivina a gritos.','+1 por cada palabra que adivines. +2 para quien describe si salen 3 o más.'],
+ mim:['Mímica absurda',5,'60 segundos para representar escenas ridículas. Prohibido hablar y hacer ruidos.','+1 por cada escena que adivines. +2 para quien actúa si salen 3 o más.'],
+ tar:['Tararea esto',7,'60 segundos para tararear canciones, sin letra y sin decir el título. Desafinar está permitido.','+1 por cada canción que adivines. +2 para quien tararea si salen 3 o más.'],
+ tro:['Verdad o trola',6,'Sale un dato rarísimo. A la de tres, pulgar arriba si es verdad y pulgar abajo si es trola. Hay 3 datos.','+1 por cada acierto.'],
+ dos:['Dos verdades y una trola',3,'Alguien cuenta tres cosas sobre su vida, y una es mentira. El resto vota cuál con los dedos.','+1 para quien la pille. +2 para quien las cuenta si la pilla como mucho una persona.'],
+ rel:['Reloj mental',2,'Por turnos, parad el cronómetro en el segundo exacto sin verlo. El resto puede distraer todo lo que quiera.','+2 para quien más se acerque.'],
+ con:['¿Cuánto me conoces?',0,'Alguien elige en secreto entre dos opciones. El resto adivina cuál, con uno o dos dedos. Hay 3 dilemas.','+1 por cada acierto.'],
+ ray:['Categoría relámpago',1,'Móvil en el centro. Sale una letra y una categoría, y gana quien antes diga algo que valga. Hay 5 tandas.','+1 por cada tanda ganada.'],
+ vol:['Vuelo navideño',1,'Toca para aletear y pasa entre los bastones de caramelo. Un intento por persona.','+2 para quien llegue más lejos y +1 para el segundo puesto.'],
+ tor:['Torre de turrón',4,'Toca para soltar cada tableta encima de la anterior. Lo que sobresale se cae. Un intento por persona.','+2 para la torre más alta y +1 para la segunda.'],
+ llu:['Lluvia de cena',3,'Arrastra el dedo para cazar comida con el plato durante 20 segundos. El carbón resta 3.','+2 para quien más cace y +1 para el segundo puesto.'],
+ top:['Aplasta la cena',0,'La comida se asoma por los agujeros. Dale rápido durante 20 segundos. El carbón resta 2.','+2 para quien más aplaste y +1 para el segundo puesto.'],
+ sim:['Memoria de gamba',0,'Mira en qué orden se iluminan los muñecos y repítelo. Cada vez hay uno más.','+2 para la mejor memoria y +1 para la segunda.'],
+ pon:['Mandarina pong',6,'Dos personas, una en cada punta del móvil. Arrastrad la pala y que no se os cuele la mandarina. A 5 goles.','+2 para quien gane el partido.'],
+ car:['Carrera de dedos',2,'El móvil en el centro y un dedo cada uno en su calle. Tocad como locos para que vuestro muñeco suba a la meta.','+2 para quien llegue primero y +1 para el segundo puesto.'],
+ mis:['Misiones secretas',5,'Cada persona recibe una misión para el resto de la partida. Seguid jugando y cumplidla sin que se note. Se destapan al final.','+3 al terminar la partida por cada misión cumplida.'],
+ sbs:['Subasta de fantasmas',4,'¿Cuántas cosas de un tema puedes decir en 30 segundos? Pujad cada vez más alto hasta que alguien diga «demuéstralo».','+3 si quien ganó la puja lo consigue. Si falla, +1 para el resto.'],
+ obj:['¡Corre y tráelo!',0,'Suena una consigna y toca levantarse. Hay que volver a la mesa con un objeto que encaje. Son 3 carreras.','+1 en cada carrera para quien vuelva antes con algo que valga.'],
+ men:['Mentes gemelas',2,'Sale una categoría. A la de tres, decid todos a la vez lo primero que penséis. Hay 4 intentos.','+1 cada vez que coincidas con alguien.'],
+ deb:['Debate absurdo',3,'Dos personas defienden a muerte posturas opuestas, 30 segundos cada una. El resto es el jurado.','+2 para quien convenza al jurado.'],
+ ris:['Prohibido reírse',7,'Una persona pone cara de póker durante 45 segundos. El resto intenta que se ría, sin tocarla.','+2 si aguanta. Si se ríe, +2 para quien lo haya logrado.'],
+ cln:['La palabra colada',1,'Alguien cuenta una anécdota de un minuto y cuela una palabra rarísima. Después, el resto dice cuál cree que era.','+1 si la cazas. +3 para quien la cuenta si no la caza nadie.'],
+ mal:['La maleta infinita',6,'Repite todo lo que se ha dicho en orden y añade una cosa. Quien falla queda fuera.','+2 para la última persona en pie.'],
+ pum:['Contar es difícil',6,'Contad en círculo con una regla trampa. Quien se equivoca o tarda, fuera.','+2 para la última persona en pie.'],
+ per:['¿Quién soy?',2,'Una persona conoce un personaje. El resto hace preguntas de sí o no, en círculo, con 20 como máximo.','+2 para quien lo adivine. Si nadie acierta, +2 para quien guarda el secreto.'],
+ emo:['Dilo con sentimiento',3,'Una frase normal dicha con una emoción secreta. El resto adivina cuál. Hay 3 frases.','+1 para quien adivine y +1 para quien actúa.'],
+ dib:['Artistas a ciegas',4,'Coged papel y boli. Dibujáis todos lo mismo con los ojos cerrados durante 30 segundos. Luego se vota.','+2 para el dibujo más votado.'],
+ ret:['Reto de sobremesa',5,'Un desafío rápido con lo que tengáis a mano. Participa todo el mundo.','+2 para quien gane el reto.'],
+ enc:['Palabras encadenadas',7,'Di una palabra que empiece por la última sílaba de la anterior. Tienes 5 segundos y no vale repetir.','+2 para la última persona en pie.']};
+const VG=['vol','tor','llu','top','sim','pon','car','due'];
+
+/* Estado */
+let P={names:['Primo 1','Primo 2','Primo 3','Primo 4','Primo 5'],pts:[0,0,0,0,0],turn:[0,0,0,0,0],queue:[],r:0,len:10,used:{},on:false,off:[],mis:null,times:{imp:1,bom:1,sen:1,ter:1,due:1},v:1};
+const save=()=>{try{localStorage.setItem('primo1',JSON.stringify(P))}catch{}};
+const N=i=>esc(P.names[i].trim()||'Primo '+(i+1));
+const all=()=>P.names.map((_,i)=>i);
+const draw=(k,arr)=>{let u=P.used[k]||[];if(u.length>=arr.length)u=[];const f=arr.map((_,i)=>i).filter(i=>!u.includes(i)),i=f[rnd(f.length)];P.used[k]=[...u,i];save();return arr[i]};
+const live=()=>Object.keys(G).filter(k=>!P.off.includes(k));
+const build=n=>{const q=[],c={};while(q.length<n){const o=mix(live()).sort((a,b)=>(P.times[a]||0)+(c[a]||0)-(P.times[b]||0)-(c[b]||0)),v=q.length%5==4,p=P.off.length?o:o.filter(x=>VG.includes(x)==v),k=p.find(x=>x!=q.at(-1)&&!(x=='mis'&&(c.mis||P.mis||n<4)))||p.find(x=>x!='mis')||p[0];c[k]=(c[k]||0)+1;k=='mis'?q.unshift(k):q.push(k)}return q};
+const next=(n)=>{const o=mix(all()).sort((a,b)=>P.turn[a]-P.turn[b]).slice(0,n);o.forEach(i=>P.turn[i]++);save();return o};
+
+/* Pantallas: los botones con data-a llaman a su acción */
+let act={},t0=0,timers=[],tok=0;
+const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t};
+const show=(html,a={})=>{timers.forEach(clearTimeout);timers=[];tok++;act=a;m.innerHTML=html;t0=Date.now();scrollTo(0,0)};
+m.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||Date.now()-t0<350)return;act[b.dataset.a]?.(b.dataset.v===undefined?undefined:+b.dataset.v,b)});
+const btn=(a,t,c='')=>`<button data-a="${a}" class="${c}">${t}</button>`;
+const pick=(ids,on)=>`<div class="pick">${ids.map(i=>`<button data-a="p" data-v="${i}"${on?` aria-pressed="${on.has(i)}"`:''}>${spr(i)}${N(i)}</button>`).join('')}</div>`;
+
+let ac;const snd=(f,d=.08,type='square',v=.12)=>{try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}};
+const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
+
+const mode=()=>{const l=live().sort().join(),v=[...VG].sort().join(),t=Object.keys(G).filter(k=>!VG.includes(k)).sort().join();return !P.off.length?0:l==v?1:l==t?2:-1};
+function home(){
+ const bulbs=Array.from({length:13},(_,i)=>{const x=i*50,y=22+16*Math.abs(Math.sin(i*1.05));return `<circle cx="${x}" cy="${y+9}" r="7" fill="${['#ffd43b','#ff7a59','#bfe8df'][i%3]}"/><circle cx="${x}" cy="${y+9}" r="15" fill="#fff" opacity=".12"/>`}).join('');
+ show(`<div class="hero"><svg viewBox="0 0 600 290" preserveAspectRatio="xMidYMax slice"><path d="M0 22Q75 60 150 30T300 30T450 30T600 24" stroke="#1a0a2c" stroke-width="3" fill="none"/>${bulbs}<path d="M0 214Q300 176 600 214V290H0z" fill="#fffaf2"/><path d="M0 232Q300 194 600 232V290H0z" fill="#c4183c"/><ellipse cx="300" cy="258" rx="270" ry="24" fill="#8f0c2b"/><ellipse cx="300" cy="250" rx="270" ry="24" fill="#fff"/><ellipse cx="300" cy="248" rx="236" ry="17" fill="#e9dccf"/></svg><div class="gang">${all().map(i=>`<span>${spr(i)}</span>`).join('')}</div></div>
+ <div><h1>Primo Supremo</h1><p style="margin-top:6px">34 minijuegos, un marcador y un castigo para quien quede último.</p></div>
+ <div class="names">${all().map(i=>`<label>${spr(i)}<input id="n${i}" data-n="${i}" maxlength="12" autocomplete="off" aria-label="Nombre ${i+1}" value="${esc(P.names[i])}"></label>`).join('')}</div>
+ <div class="row">${P.names.length>3?btn('less','Quitar a uno','b'):''}${P.names.length<8?btn('more','Añadir a alguien','b'):''}</div>
+ <div class="row seg">${[[5,'5 rondas'],[10,'10 rondas'],[15,'15 rondas'],[20,'20 rondas']].map(([n,t])=>`<button data-a="len" data-v="${n}" aria-pressed="${P.len==n}">${t}</button>`).join('')}</div>
+ <div class="row seg">${['Todo','Videojuegos','De mesa'].map((t,i)=>`<button data-a="mode" data-v="${i}" aria-pressed="${mode()==i}">${t}</button>`).join('')}</div>
+ <details><summary><span>Juegos activos: <span id="cnt">${live().length}</span> de ${Object.keys(G).length}</span></summary><div class="games">${Object.entries(G).map(([k,g],i)=>`<button data-a="tog" data-v="${i}" aria-pressed="${!P.off.includes(k)}">${g[0]}</button>`).join('')}</div></details>
+ ${btn('go','Empezar','start')}`,{
+  less(){for(const k of['names','pts','turn'])P[k].pop();save();home()},
+  more(){P.names.push('Primo '+(P.names.length+1));P.pts.push(0);P.turn.push(0);save();home()},
+  len(n){const y=scrollY;P.len=n;save();home();scrollTo(0,y)},
+  mode(n){const y=scrollY;P.off=n?Object.keys(G).filter(k=>VG.includes(k)!=(n==1)):[];save();home();scrollTo(0,y)},
+  tog(n,b){const k=Object.keys(G)[n],on=P.off.includes(k);if(!on&&live().length<2)return;P.off=on?P.off.filter(x=>x!=k):[...P.off,k];save();b.setAttribute('aria-pressed',on);$('#cnt').textContent=live().length;document.querySelectorAll('[data-a=mode]').forEach((x,i)=>x.setAttribute('aria-pressed',mode()==i))},
+  go(){snd(520);P.pts=all().map(()=>0);P.turn=all().map(()=>0);P.r=0;P.on=true;P.mis=null;P.queue=build(P.len);save();intro()}
+ });
+}
+m.addEventListener('focusin',e=>{if(e.target.dataset.n)e.target.select()});
+m.addEventListener('input',e=>{if(e.target.dataset.n){P.names[e.target.dataset.n]=e.target.value;save()}});
+
+function intro(){
+ const k=P.queue[P.r],g=G[k];
+ show(`<p>Ronda ${P.r+1} de ${P.len}</p><div class="mid"><div style="width:min(52vw,210px)">${spr(g[1])}</div><h1>${g[0]}</h1><div class="card col"><p>${g[2]}</p><p><b>${g[3]}</b></p></div></div>${btn('go','¡Vamos!')}<div class="row">${btn('skip','Cambiar de juego','b')}${btn('pts','Ver puntos','b')}</div>`,
+ {go(){snd(520);play[k]()},skip(){P.times[k]=(P.times[k]||0)+1;P.queue[P.r]=build(2).find(x=>x!=k)||k;save();intro()},pts(){board([],true)}});
+}
+const win=(ids,n,msg)=>{ids.forEach(i=>P.pts[i]+=n);return ids.map(i=>[i,n])};
+function end(gains){const k=P.queue[P.r];P.times[k]=(P.times[k]||0)+1;P.r++;save();snd(660,.12,'triangle',.2);later(()=>snd(880,.2,'triangle',.2),120);board(gains)}
+function board(gains=[],peek,edit){
+ const sum=i=>gains.filter(g=>g[0]==i).reduce((a,g)=>a+g[1],0),mx=Math.max(1,...P.pts),fin=!peek&&P.r>=P.len;
+ const o=all().sort((a,b)=>P.pts[b]-P.pts[a]);
+ show(`<h2>${fin?'Última ronda jugada':'Así vais'}</h2><div class="card col">${o.map(i=>`<div class="bar">${spr(i)}<div><strong>${N(i)}</strong> ${sum(i)?`<small>+${sum(i)}</small>`:''}<i style="width:${Math.max(3,P.pts[i]/mx*100)}%"></i></div>${edit?`<div class="adj"><button data-a="dn" data-v="${i}" aria-label="Quitar punto">−</button><b>${P.pts[i]}</b><button data-a="up" data-v="${i}" aria-label="Dar punto">+</button></div>`:`<b>${P.pts[i]}</b>`}</div>`).join('')}</div>
+ ${btn('go',fin?'Ver quién gana':peek?'Volver a la ronda':'Siguiente ronda')}<div class="row">${btn('ed',edit?'Listo':'Corregir puntos','b')}${P.mis&&!fin?btn('mi','Ver mi misión','b'):''}${fin?'':btn('out','Terminar ya','b')}</div>`,
+ {go(){fin?final():intro()},mi(){show(`<h2>¿Quién eres?</h2><p>Que no mire nadie más.</p>${pick(all())}`,{p(v){show(`<div class="mid"><p>Misión de ${N(v)}</p><div class="card"><p class="big" style="font-size:28px">${P.mis[v]||'No tienes misión.'}</p></div></div>${btn('h','Ocultar')}`,{h(){board(gains,peek)}})}})},ed(){board(gains,peek,!edit)},up(i){P.pts[i]++;save();board(gains,peek,1)},dn(i){P.pts[i]=Math.max(0,P.pts[i]-1);save();board(gains,peek,1)},out(){final()}});
+}
+function final(){
+ if(P.mis){const m=P.mis;P.r=P.len;return tally(`<h2>Se destapan las misiones</h2><div class="card col" style="text-align:left;width:100%">${all().filter(i=>m[i]).map(i=>`<p><b>${N(i)}:</b> ${m[i]}</p>`).join('')}</div>`,'¿Quién la ha cumplido? Si hay dudas, decide la mesa.',all().filter(i=>m[i]),a=>{P.mis=null;win(a,3);save();final()})}
+ const mx=Math.max(...P.pts),mn=Math.min(...P.pts),w=all().filter(i=>P.pts[i]==mx),l=mx==mn?[]:all().filter(i=>P.pts[i]==mn),y=a=>a.map(N).join(' y ');
+ [523,659,784,1047].forEach((f,i)=>setTimeout(()=>snd(f,.25,'triangle',.2),i*140));
+ let c=draw('cas',CAS);
+ const crown='<svg viewBox="0 0 100 40" width="90" style="display:block;margin:0 auto -14px;position:relative" aria-hidden="true"><path d="M12 36L6 8l22 14L50 2l22 20L94 8l-6 28z" fill="#ffd43b"/><path d="M12 36l-1-6h78l-1 6z" fill="#e0a800"/></svg>';
+ const r=()=>show(`<div class="mid"><div class="row" style="justify-content:center">${w.map(i=>`<div style="flex:0 1 180px">${crown}${spr(i)}</div>`).join('')}</div><div><p>${w.length>1?'Empate en lo más alto':'Primo Supremo de la noche'}</p><h1>${y(w)}</h1><p>${mx} puntos</p></div>
+ ${l.length?`<div class="card"><p><b>Castigo para ${y(l)}</b></p><p class="big" style="font-size:25px;margin-top:8px">${c}</p></div>`:''}</div>${l.length?btn('c','Otro castigo','b'):''}${btn('again','Jugar otra vez')}`,
+ {c(){c=draw('cas',CAS);r()},again(){P.on=false;save();home()}});
+ P.on=false;save();r();
+}
+
+const count=(html,cb)=>{const run=n=>{if(!n){snd(900,.25);buzz(150);return cb()}show(`<div class="mid">${html}<p class="big" style="font-size:96px;color:var(--lemon)">${n}</p></div>`);snd(500);later(()=>run(n-1),850)};run(3)};
+const tally=(html,ask,ids,cb)=>{const sel=new Set();show(`<div class="mid">${html}</div><p>${ask}</p>${pick(ids,sel)}${btn('ok','Siguiente')}`,{p(v,b){sel.has(v)?sel.delete(v):sel.add(v);b.setAttribute('aria-pressed',sel.has(v))},ok(){cb([...sel])}})};
+const hand=(i,txt,b,cb)=>show(`<div class="mid"><p>Pasa el móvil a</p><div style="width:150px">${spr(i)}</div><h1>${N(i)}</h1><p>${txt}</p></div>${btn('s',b)}`,{s:cb});
+/* Un jugador hace adivinar tarjetas durante 60 s */
+const party=(k,arr,card,tip)=>{const [g]=next(1),oth=all().filter(i=>i!=g),got=[];
+ hand(g,tip,'Empezar los 60 segundos',()=>{
+  const T=Date.now(),put=()=>{$('#w').innerHTML=card(draw(k,arr))};
+  show(`<div class="row" style="align-items:center"><p>Que solo mire ${N(g)}</p><p class="big" id="tm" style="text-align:right;font-size:40px;color:var(--lemon)">60</p></div><div class="mid"><div class="card" id="w" style="width:100%"></div></div><p>¿Quién lo ha adivinado?</p>${pick(oth)}${btn('c','Pasar','b')}`,
+   {p(v){got.push(v);snd(880,.1,'triangle',.2);put();t0=Date.now()},c(){put();t0=Date.now()}});
+  put();let last=60;
+  const tick=()=>{const l=60-Math.floor((Date.now()-T)/1000);if(l<=0){snd(160,.7,'sawtooth',.3);buzz([200,80,200]);
+    return show(`<div class="mid"><h1>¡Tiempo!</h1><p class="big" style="font-size:96px;color:var(--lemon)">${got.length}</p><p>${got.length>2?`Buen trabajo. ${N(g)} también suma 2.`:`${N(g)} necesitaba 3 aciertos para sumar.`}</p></div>${btn('e','Sumar puntos')}`,{e(){end([...got.flatMap(i=>win([i],1)),...(got.length>2?win([g],2):[])])}})}
+   if(l!=last){last=l;$('#tm').textContent=l;if(l<=10)snd(700,.05)}later(tick,100)};tick()})};
+
+/* Videojuegos: lienzo a pantalla completa */
+const IM=body.map((_,i)=>{const im=new Image();im.src='data:image/svg+xml,'+encodeURIComponent(spr(i).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" '));return im});
+const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const stage=make=>{
+ show('<canvas class="stage" id="cv" tabindex="0" aria-label="Zona de juego"></canvas>');
+ const c=$('#cv'),x=c.getContext('2d'),W=Math.min(innerWidth,520),H=innerHeight,q=Math.min(3,devicePixelRatio||1),me=tok;
+ c.width=W*q;c.height=H*q;c.style.width=W+'px';c.style.height=H+'px';x.scale(q,q);c.focus({preventScroll:true});
+ const u={x,W,H,
+  img(i,X,Y,S,a=0){x.save();x.translate(X,Y);x.rotate(a);x.drawImage(IM[i%8],-S/2,-S/2,S,S);x.restore()},
+  txt(t,X,Y,S,col='#fff',al='center'){x.font=`${S}px "Titan One",Nunito,sans-serif`;x.fillStyle=col;x.textAlign=al;x.textBaseline='middle';x.fillText(t,X,Y,W-24)},
+  bg(a,b){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,W,H)},
+  box(X,Y,w,h,R,col){x.fillStyle=col;x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,R):x.rect(X,Y,w,h);x.fill()},
+  coal(X,Y,S){x.save();x.translate(X,Y);x.scale(S/100,S/100);x.fillStyle='#241019';x.strokeStyle='#8d7482';x.lineWidth=4;x.beginPath();[[-40,8],[-28,-30],[4,-42],[36,-24],[42,14],[18,38],[-22,36]].forEach(p=>x.lineTo(...p));x.closePath();x.fill();x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(-13,0,7,0,TAU);x.arc(15,0,7,0,TAU);x.fill();x.fillStyle='#c4183c';x.beginPath();x.arc(-12,2,3.5,0,TAU);x.arc(14,2,3.5,0,TAU);x.fill();x.lineWidth=5;x.strokeStyle='#fff';x.beginPath();x.moveTo(-24,-14);x.lineTo(-5,-7);x.moveTo(26,-14);x.lineTo(7,-7);x.moveTo(-9,22);x.quadraticCurveTo(1,13,11,22);x.stroke();x.restore()}};
+ const g=make(u),at=(fn,e)=>{const b=c.getBoundingClientRect();fn?.(e.clientX-b.left,e.clientY-b.top,e.pointerId)};
+ c.onpointerdown=e=>{e.preventDefault();at(g.down,e)};c.onpointermove=e=>at(g.move,e);c.onpointerup=c.onpointercancel=e=>g.up?.(e.pointerId);
+ c.onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();if(!e.repeat)g.down?.(W/2,H/2,-1)}};
+ let l=performance.now();const loop=n=>{if(tok!=me)return;const dt=clamp((n-l)/1000,0,.034);l=n;g.step(dt);if(tok==me)requestAnimationFrame(loop)};requestAnimationFrame(loop);
+};
+/* Un intento por persona y clasificación */
+const arcade=(run,tip,unit)=>{const ord=mix(all()),res={};
+ const turn=k=>{if(k>=ord.length)return rank();const i=ord[k];
+  hand(i,`${tip}${k?`<br>A batir: <b>${Math.max(...Object.values(res))}</b>.`:''}`,'Jugar',()=>stage(u=>run(u,i,sc=>{res[i]=sc;const top=sc>=Math.max(...Object.values(res));
+   show(`<div class="mid"><div style="width:140px">${spr(i)}</div><p>${N(i)} consigue</p><p class="big" style="font-size:110px;color:var(--lemon)">${sc}</p><p>${unit}. ${k&&top?'¡En cabeza!':k?'No llega al primer puesto.':'Es la marca a batir.'}</p></div>${btn('g',k+1<ord.length?'Siguiente':'Ver la clasificación')}`,{g(){turn(k+1)}});t0=Date.now()+500})))};
+ const rank=()=>{const v=[...new Set(ord.map(i=>res[i]))].sort((a,b)=>b-a),at=n=>ord.filter(i=>res[i]===v[n]),one=at(0),two=one.length>1||v.length<2?[]:at(1),o=[...ord].sort((a,b)=>res[b]-res[a]);
+  show(`<h2>Gana ${one.map(N).join(' y ')}</h2><div class="card col">${o.map(i=>`<div class="bar">${spr(i)}<div><strong>${N(i)}</strong><i style="width:${Math.max(3,res[i]/Math.max(1,v[0])*100)}%"></i></div><b>${res[i]}</b></div>`).join('')}</div>${btn('e','Sumar puntos')}`,{e(){end([...win(one,2),...win(two,1)])}})};
+ turn(0)};
+
+/* Juegos de mesa: el móvil solo da la consigna y apunta */
+const wins=(html,ask,ids,n,extra='',a={})=>show(`<div class="mid">${html}</div><p>${ask}</p>${pick(ids)}${extra}`,{p(v){end(win([v],n))},...a});
+const chrono=(sec,html,label,cb)=>{const T=Date.now();let last=sec;show(`<div class="mid">${html}<p class="big" id="tm" style="font-size:110px;color:var(--lemon)">${sec}</p></div>${btn('x',label,'b')}`,{x(){cb(false)}});
+ const tick=()=>{const l=sec-Math.floor((Date.now()-T)/1000);if(l<=0){snd(160,.7,'sawtooth',.3);buzz([200,80,200]);return cb(true)}if(l!=last){last=l;$('#tm').textContent=l;if(l<=5)snd(700,.05)}later(tick,100)};tick()};
+const lastOne=(k,arr,fmt)=>{const f=next(1)[0],go=()=>wins(`${fmt(draw(k,arr))}<p>Empieza <b>${N(f)}</b>. Dejad el móvil en la mesa y a jugar.</p>`,'¿Quién ha quedado en pie?',all(),2,btn('c','Cambiar','b'),{c:go});go()};
+
+const play={
+ mis(){const ord=all(),m={};ord.forEach(i=>m[i]=draw('mis',MIS));const t=k=>{if(k>=ord.length){P.mis=m;save();return show(`<div class="mid"><h1>Misiones repartidas</h1><p>Actuad con normalidad. Si se te olvida la tuya, está en el marcador, en «Ver mi misión».</p></div>${btn('e','Seguir')}`,{e(){end([])}})}
+   const i=ord[k];hand(i,'Que no mire nadie más.','Ver mi misión',()=>show(`<div class="mid"><p>Tu misión es</p><div class="card"><p class="big" style="font-size:30px">${m[i]}</p></div></div>${btn('h','Ocultar y pasar')}`,{h(){t(k+1)}}))};t(0)},
+ sbs(){const f=next(1)[0],go=()=>{const c=draw('sbs',SUB);show(`<div class="mid"><p>En 30 segundos puedo decir… ¿cuántos?</p><h1>${c}</h1><p>Abre la puja <b>${N(f)}</b>. Id subiendo hasta que alguien diga «demuéstralo».</p></div><p>¿Quién tiene la puja más alta?</p>${pick(all())}${btn('c','Otro tema','b')}`,{c:go,p(v){
+   show(`<div class="mid"><div style="width:140px">${spr(v)}</div><h2>${N(v)}, demuéstralo</h2><p>${c}. El resto cuenta en alto.</p></div>${btn('g','Empezar los 30 segundos')}`,{g(){chrono(30,`<h2>${c}</h2>`,'Ya ha terminado',()=>show(`<div class="mid"><h1>¿Lo ha conseguido?</h1></div><div class="row">${btn('y','Sí, lo clava')}${btn('n','No, fantasma')}</div>`,{y(){end(win([v],3))},n(){end(win(all().filter(i=>i!=v),1))}}))}})}})};go()},
+ obj(){const gains=[],q=k=>{if(k>3)return end(gains);show(`<div class="mid"><p>Carrera ${k} de 3</p><h1>¿Todo el mundo sentado?</h1><p>Lee la consigna en alto. Sin empujones y sin romper nada.</p></div>${btn('g','Ver la consigna')}`,{g(){snd(900,.3);const go=()=>show(`<div class="mid"><p>¡Corred! Traed</p><h1>${draw('obj',OBJ)}</h1></div><p>¿Quién ha vuelto antes con algo que vale?</p>${pick(all())}${btn('c','Cambiar la consigna','b')}`,{c:go,p(v){gains.push(...win([v],1));q(k+1)}});go()}})};q(1)},
+ men(){const gains=[],q=k=>{if(k>4)return end(gains);const c=draw('men',MEN),h=`<p>Intento ${k} de 4</p><h1>${c}</h1>`;show(`<div class="mid">${h}<p>Pensadlo en silencio.</p></div>${btn('g','Contar hasta tres')}`,{g(){count(h,()=>tally('<h1>¡Decidlo ya!</h1>','¿Quiénes han coincidido con alguien?',all(),a=>{gains.push(...win(a,1));q(k+1)}))}})};q(1)},
+ deb(){const [a,b]=next(2),go=()=>{const e=mix(draw('deb',DEB).split(';')),say=(i,t,cb)=>show(`<div class="mid"><div style="width:130px">${spr(i)}</div><p>${N(i)} defiende que</p><h1 style="font-size:36px">${t}</h1></div>${btn('g','Empezar los 30 segundos')}`,{g(){chrono(30,`<p>${N(i)} defiende</p><h2>${t}</h2>`,'He terminado',cb)}});
+   show(`<div class="mid"><p>${N(a)} defiende</p><h2>${e[0]}</h2><p>${N(b)} defiende</p><h2>${e[1]}</h2><p>Da igual lo que penséis de verdad.</p></div>${btn('g','Que empiece el debate')}${btn('c','Otro tema','b')}`,{c:go,g(){say(a,e[0],()=>say(b,e[1],()=>wins('<h1>Jurado, señalad</h1><p>A la de tres, señalad a quien os haya convencido más. Si hay empate, gana quien haya gritado menos.</p>','¿Quién gana el debate?',[a,b],2)))}})};go()},
+ ris(){const [g]=next(1),oth=all().filter(i=>i!=g);show(`<div class="mid"><div style="width:140px">${spr(g)}</div><h1>${N(g)}, cara de póker</h1><p>El resto tiene 45 segundos para hacerte reír. ${draw('ris',RIS)}</p><p>Enseñar los dientes cuenta como risa.</p></div>${btn('g','Empezar')}`,{g(){chrono(45,`<h2>${N(g)} no se ríe</h2>`,'¡Se ha reído!',ok=>ok?show(`<div class="mid"><div style="width:140px">${spr(g)}</div><h1>¡Ha aguantado!</h1><p>${N(g)} se lleva 2 puntos.</p></div>${btn('e','Sumar puntos')}`,{e(){end(win([g],2))}}):wins('<h1>¡Ha caído!</h1>','¿Quién le ha hecho reír?',oth,2))}})},
+ cln(){const [g]=next(1),oth=all().filter(i=>i!=g);hand(g,'Vas a contar una anécdota. Que nadie mire.','Ver mi palabra',()=>{const w=draw('cln',COL),a=draw('cln2',ANE);
+   show(`<div class="mid"><p>Cuenta</p><h2>${a}</h2><p>y cuela con naturalidad la palabra</p><div class="card" style="width:100%"><h1>${w}</h1></div></div>${btn('g','Ocultar y empezar')}`,{g(){chrono(60,`<p>${N(g)} cuenta</p><h2>${a}</h2>`,'He terminado',()=>show(`<div class="mid"><h1>¿Qué palabra era?</h1><p>Que cada persona diga una, por turnos, antes de ver la solución.</p></div>${btn('s','Ver la palabra')}`,{s(){tally(`<p>La palabra colada era</p><h1>${w}</h1>`,'¿Quién la ha cazado?',oth,v=>end(v.length?win(v,1):win([g],3)))}}))}})})},
+ mal(){lastOne('mal',MAL,t=>`<h1 style="font-size:36px">«${t}»</h1><p>Repetid la frase con todo lo anterior y añadid algo.</p>`)},
+ pum(){lastOne('pum',PUM,([t,e])=>`<h2>${t}</h2><p>${e}</p><p>Cada vez más deprisa.</p>`)},
+ enc(){lastOne('enc',L('Polvorón|Camello|Zapato|Pandereta|Cocina|Maleta|Tortuga|Panceta|Caramelo|Sábado'),w=>`<p>La primera palabra es</p><h1>${w}</h1><p>Por ejemplo: casa, sapo, pollo… Si alguien se queda en blanco 5 segundos, fuera.</p>`)},
+ per(){const [g]=next(1),oth=all().filter(i=>i!=g);hand(g,'Vas a guardar un secreto. Que nadie mire.','Ver el personaje',()=>{const go=()=>{const w=draw('per',PER);show(`<div class="mid"><p>Eres</p><div class="card" style="width:100%"><h1>${w}</h1></div><p>Responde solo sí, no o a veces.</p></div>${btn('g','Ocultar')}${btn('c','Otro personaje','b')}`,{c:go,g(){let n=20;show(`<div class="mid"><h2>Preguntas para ${N(g)}</h2><p class="big" id="qn" style="font-size:110px;color:var(--lemon)">20</p><p>Preguntad por turnos. Si crees que lo sabes, dilo en tu turno.</p></div>${btn('m','Una pregunta menos','b')}<p>¿Quién lo ha adivinado?</p>${pick(oth)}${btn('n','Nadie, se rinden','b')}`,{m(){n=Math.max(0,n-1);$('#qn').textContent=n},p(v){end(win([v],2))},n(){show(`<div class="mid"><p>Era</p><h1>${w}</h1></div>${btn('e','Sumar puntos')}`,{e(){end(win([g],2))}})}})}})};go()})},
+ emo(){const [g]=next(1),oth=all().filter(i=>i!=g),gains=[];const q=k=>{if(k>3)return end(gains);const fr=draw('fra',FRA),em=draw('emo',EMO);show(`<div class="mid"><p>Frase ${k} de 3. Solo mira ${N(g)}</p><h2>«${fr}»</h2><p>Dila así, sin explicar nada:</p><div class="card" style="width:100%"><h1 style="font-size:34px">${em}</h1></div></div><p>¿Quién lo ha adivinado?</p>${pick(oth)}${btn('n','Nadie, siguiente','b')}`,{p(v){gains.push(...win([v],1),...win([g],1));q(k+1)},n(){q(k+1)}})};hand(g,'Te toca actuar. Que nadie mire.','Ver la primera frase',()=>q(1))},
+ dib(){const go=()=>{const d=draw('dib',DIB);show(`<div class="mid"><p>Con los ojos cerrados, dibujad</p><h1>${d}</h1><p>¿Todo el mundo con papel y boli?</p></div>${btn('g','Empezar los 30 segundos')}${btn('c','Otro dibujo','b')}`,{c:go,g(){chrono(30,`<p>Ojos cerrados</p><h2>${d}</h2>`,'Ya hemos terminado',()=>wins('<h1>Enseñad las obras</h1><p>A la de tres, señalad la mejor. No vale votarse. Si hay empate, gana la más absurda.</p>','¿Cuál es la más votada?',all(),2))}})};go()},
+ ret(){const go=()=>wins(`<h2>${draw('ret',RET)}</h2>`,'¿Quién ha ganado?',all(),2,btn('c','Otro reto','b'),{c:go});go()},
+ vol(){arcade((u,me,done)=>{const {x,W,H}=u,X=W*.3;let y=H*.42,v=0,on=false,dead=0,sc=0,t=0,ps=[],nx=W+60;const fl=Array.from({length:40},()=>[Math.random()*W,Math.random()*H,1+Math.random()*2.5]);
+  return{down(){if(dead)return;on=true;v=-430;snd(620,.06,'triangle')},step(dt){t+=dt;
+   if(on){v+=1450*dt;y+=v*dt;const sp=165+Math.min(110,sc*5);
+    if(!dead){nx-=sp*dt;if(nx<W+30){const g=Math.max(142,205-sc*3);ps.push({x:nx+60,g,c:90+g/2+Math.random()*(H-230-g)});nx+=Math.max(215,W*.62)}
+     ps.forEach(p=>{p.x-=sp*dt;if(!p.ok&&p.x+26<X){p.ok=1;sc++;snd(880,.08,'triangle')}if(Math.abs(p.x-X)<26+17&&Math.abs(y-p.c)>p.g/2-17)dead=.01});ps=ps.filter(p=>p.x>-60);
+     if(y>H-64||y<0)dead=.01;if(dead===.01){snd(120,.4,'sawtooth',.25);buzz(150);v=-300}}
+   }else y=H*.42+Math.sin(t*4)*8;
+   if(dead){dead+=dt;y=Math.min(y,H-50);if(dead>1)return done(sc)}
+   u.bg('#24103f','#7a2a63');x.fillStyle='#fff';fl.forEach(f=>{f[1]=(f[1]+f[2]*14*dt)%H;x.globalAlpha=.6;x.beginPath();x.arc(f[0],f[1],f[2],0,TAU);x.fill()});x.globalAlpha=1;
+   ps.forEach(p=>[[-10,p.c-p.g/2],[p.c+p.g/2,H]].forEach(([a,b])=>{x.save();x.beginPath();x.roundRect?x.roundRect(p.x-26,a,52,b-a,14):x.rect(p.x-26,a,52,b-a);x.fillStyle='#fffaf2';x.fill();x.clip();x.strokeStyle='#e0284f';x.lineWidth=16;for(let k=a-60;k<b+60;k+=40){x.beginPath();x.moveTo(p.x-40,k+30);x.lineTo(p.x+40,k-30);x.stroke()}x.fillStyle='#2b071633';x.fillRect(p.x+12,a,14,b-a);x.restore()}));
+   x.fillStyle='#fffaf2';x.fillRect(0,H-36,W,36);x.fillStyle='#e9dccf';x.fillRect(0,H-36,W,6);
+   u.img(me,X,y,62,clamp(v/900,-.4,dead?2:.7));u.txt(sc,W/2,64,60);if(!on)u.txt('Toca para volar',W/2,H*.62,28,'#ffd43b')}}},'Toca la pantalla para volar.','bastones superados')},
+ tor(){arcade((u,me,done)=>{const {x,W,H}=u,h=36;let st=[{x:W*.22,w:W*.56}],cur={x:-20,w:W*.56,d:1},cam=0,dead=0,ch=[],msg=0;
+  const top=()=>st.at(-1);
+  const bl=(b,Y)=>{u.box(b.x,Y,b.w,h-2,6,'#f6e3bd');x.save();x.beginPath();x.rect(b.x,Y,b.w,h-2);x.clip();x.fillStyle='#dfc08a';x.fillRect(b.x,Y+h-10,b.w,8);x.fillStyle='#a8632c';for(let k=12;k<b.w;k+=30){x.beginPath();x.ellipse(b.x+k,Y+12+(k%4)*3,7,4,k,0,TAU);x.fill()}x.restore()};
+  return{down(){if(dead)return;const t=top(),l=Math.max(t.x,cur.x),e=Math.min(t.x+t.w,cur.x+cur.w),n=st.length;if(e-l<=2){dead=.01;ch.push({...cur,n,v:0});snd(110,.5,'sawtooth',.25);buzz(150);return}
+    if(Math.abs(cur.x-t.x)<6){st.push({x:t.x,w:t.w});msg=.7;snd(700+n*30,.15,'triangle',.2)}else{ch.push(cur.x<t.x?{x:cur.x,w:l-cur.x,n,v:0}:{x:e,w:cur.x+cur.w-e,n,v:0});st.push({x:l,w:e-l});snd(300+n*12,.08)}
+    const w=top().w,d=n%2?-1:1;cur={x:d>0?-w*.5:W-w*.5,w,d}},
+   step(dt){const n=st.length;msg-=dt;if(!dead){cur.x+=cur.d*(150+n*11)*dt;if(cur.x<-cur.w*.5)cur.d=1;if(cur.x>W-cur.w*.5)cur.d=-1}else{dead+=dt;if(dead>1.1)return done(n-1)}
+    const goal=Math.max(0,(n+1)*h-H*.55);cam+=(goal-cam)*Math.min(1,dt*6);const Y=k=>H-90-k*h+cam;
+    u.bg(n>20?'#12062a':'#24103f','#a13a5e');x.fillStyle='#fffaf2';x.fillRect(0,Y(0)+h-2,W,H*2);x.fillStyle='#c4183c';x.fillRect(0,Y(0)+h+14,W,H*2);
+    st.forEach((b,k)=>{const y=Y(k);if(y<H&&y>-h)bl(b,y)});ch.forEach(b=>{b.v+=1400*dt;b.n-=b.v*dt/h;bl(b,Y(b.n))});
+    if(!dead){bl(cur,Y(n));u.img(me,cur.x+cur.w/2,Y(n)-25,54)}else u.img(me,W/2,Y(n)-Math.sin(Math.min(1,dead)*3)*40,54,dead*7);
+    u.txt(n-1,W/2,64,60);if(msg>0)u.txt('¡Perfecto!',W/2,118,30,'#ffd43b');if(n==1&&!dead)u.txt('Toca para soltar',W/2,H*.35,28,'#ffd43b')}}},'Toca cuando la tableta esté encima.','tabletas apiladas')},
+ llu(){arcade((u,me,done)=>{const {x,W,H}=u;let px=W/2,gx=px,t=20,sc=0,it=[],nx=.3,fx=[];
+  const mv=X=>{gx=clamp(X,40,W-40)};return{down:mv,move:mv,step(dt){t-=dt;nx-=dt;px+=(gx-px)*Math.min(1,dt*22);if(t<=0){snd(160,.6,'sawtooth',.25);buzz(200);return done(Math.max(0,sc))}
+    if(nx<0){it.push({x:35+Math.random()*(W-70),y:-40,v:H*(.36+Math.random()*.2+(20-t)*.014),k:Math.random()<.27?-1:mix([0,1,2,3,4,5,6,7].filter(i=>i!=me%8))[0],a:Math.random()*6});nx=.62-(20-t)*.016}
+    const py=H-96;it=it.filter(o=>{o.y+=o.v*dt;o.a+=dt*2;if(o.y>py-34&&o.y<py+12&&Math.abs(o.x-px)<56){const g=o.k<0?-3:1;sc=Math.max(0,sc+g);fx.push({x:o.x,y:py-50,g,t:.7});g>0?snd(760,.07,'triangle'):(snd(110,.25,'sawtooth',.2),buzz(80));return false}return o.y<H+40});
+    u.bg('#24605c','#123b3a');it.forEach(o=>o.k<0?u.coal(o.x,o.y,52):u.img(o.k,o.x,o.y,56,Math.sin(o.a)*.5));
+    x.fillStyle='#fffaf2';x.fillRect(0,H-26,W,26);u.img(me,px,H-60,72);x.fillStyle='#e9dccf';x.beginPath();x.ellipse(px,py+4,56,13,0,0,TAU);x.fill();x.fillStyle='#fff';x.beginPath();x.ellipse(px,py,56,11,0,0,TAU);x.fill();
+    fx=fx.filter(f=>(f.t-=dt)>0);fx.forEach(f=>u.txt(f.g>0?'+1':'−3',f.x,f.y-(.7-f.t)*50,28,f.g>0?'#ffd43b':'#ff9c8f'));
+    u.txt(Math.max(0,sc),W/2,64,60);u.txt(Math.ceil(t)+' s',W-18,40,24,'#ffd43b','right')}}},'Arrastra el dedo para mover el plato.','puntos de comida')},
+ top(){arcade((u,me,done)=>{const {x,W,H}=u,cw=W/3,y0=130,rh=Math.min(150,(H-y0-30)/4),S=Math.min(cw*.8,rh*.85);let t=20,sc=0,nx=.4,fx=[];const hs=Array.from({length:12},(_,i)=>({x:cw*(i%3+.5),y:y0+rh*(Math.floor(i/3)+.82),t:0}));
+  return{down(X,Y){const h=hs.find(h=>h.t>0&&!h.hit&&Math.abs(X-h.x)<cw/2&&Y<h.y+18&&Y>h.y-rh);if(!h)return;h.hit=1;h.t=Math.min(h.t,.14);const g=h.k<0?-2:1;sc=Math.max(0,sc+g);fx.push({x:h.x,y:h.y-S*.7,g,t:.6});g>0?snd(520+rnd(300),.07,'square'):(snd(110,.25,'sawtooth',.2),buzz(90))},
+   step(dt){t-=dt;nx-=dt;if(t<=0){snd(160,.6,'sawtooth',.25);buzz(200);return done(Math.max(0,sc))}
+    if(nx<0){const f=hs.filter(h=>h.t<=0);if(f.length){const h=f[rnd(f.length)];h.d=h.t=1.25-(20-t)*.028;h.hit=0;h.k=Math.random()<.24?-1:rnd(8)}nx=.52-(20-t)*.013}
+    u.bg('#c4183c','#8f0c2b');hs.forEach(h=>{h.t-=dt;x.fillStyle='#4a0618';x.beginPath();x.ellipse(h.x,h.y,cw*.42,15,0,0,TAU);x.fill();if(h.t>0){const up=Math.min(1,(h.d-h.t)/.12,h.t/.12);x.save();x.beginPath();x.rect(h.x-cw/2,h.y-rh-20,cw,rh+24);x.clip();const Y=h.y+S*.5-up*S*.88;h.k<0?u.coal(h.x,Y,S*.8):u.img(h.k,h.x,Y,S,h.hit?.35:0);x.restore()}x.strokeStyle='#fffaf2';x.lineWidth=5;x.beginPath();x.ellipse(h.x,h.y,cw*.42,15,0,0,Math.PI);x.stroke()});
+    fx=fx.filter(f=>(f.t-=dt)>0);fx.forEach(f=>u.txt(f.g>0?'+1':'−2',f.x,f.y-(.6-f.t)*50,30,f.g>0?'#ffd43b':'#ffc2b8'));
+    u.txt(Math.max(0,sc),W/2,64,60);u.txt(Math.ceil(t)+' s',W-18,40,24,'#ffd43b','right')}}},'Toca la comida y no el carbón.','puntos a golpes')},
+ sim(){arcade((u,me,done)=>{const {x,W,H}=u,col=['#ff7a59','#bfe8df','#b7d94c','#ffd43b'],ch=[0,1,2,6],nt=[330,440,554,659],y0=120,hh=(H-y0)/2;let seq=[rnd(4)],k=-1,t=1,lit=-1,lt=0,md='see',sc=0;
+  const flash=(i,d)=>{lit=i;lt=d;snd(nt[i],d,'triangle',.25)};
+  return{down(X,Y){if(md!='you'||Y<y0)return;const i=(X>W/2?1:0)+(Y>y0+hh?2:0);if(i!=seq[k]){md='bad';t=1.1;lit=seq[k];lt=1.1;snd(110,.6,'sawtooth',.25);buzz(200);return}flash(i,.22);if(++k==seq.length){sc=seq.length;md='see';k=-1;t=.9;let n=rnd(4);seq.push(n)}},
+   step(dt){lt-=dt;if(lt<=0)lit=-1;if(md!='you'){t-=dt;if(t<=0){if(md=='bad')return done(sc);k++;if(k>=seq.length){md='you';k=0}else{const d=Math.max(.2,.5-sc*.03);flash(seq[k],d);t=d+.14}}}
+    x.fillStyle='#24103f';x.fillRect(0,0,W,H);u.txt(md=='see'?'Mira':md=='you'?'Te toca':'¡Ay! Era este',W/2,46,34,md=='you'?'#ffd43b':'#fff');u.txt(`Aciertos: ${sc}`,W/2,90,22);
+    for(let i=0;i<4;i++){const X=i%2*W/2+8,Y=y0+(i>1?hh:0)+4;x.globalAlpha=lit==i?1:.38;u.box(X,Y,W/2-16,hh-14,26,col[i]);x.globalAlpha=1;if(lit==i){x.strokeStyle='#fff';x.lineWidth=7;x.strokeRect(X+3,Y+3,W/2-22,hh-20)}u.img(ch[i],X+W/4-8,Y+hh/2-8,Math.min(W*.32,hh*.6)*(lit==i?1.2:1))}}}},'Espera a que ponga «Te toca».','de memoria')},
+ pon(){const [a,b]=next(2);show(`<div class="mid"><div class="row" style="align-items:center;width:100%"><div>${spr(a)}<h2>${N(a)}</h2></div><p class="big" style="flex:0;font-size:30px;color:var(--lemon)">contra</p><div>${spr(b)}<h2>${N(b)}</h2></div></div><p>${N(a)} juega arriba y ${N(b)} abajo. Arrastrad el dedo por vuestra mitad.</p></div>${btn('g','A jugar')}`,{g(){stage(u=>{
+  const {x,W,H}=u,pw=W*.27,py=[70,H-70],p=[W/2,W/2],sc=[0,0],fin={};let bx=W/2,by=H/2,vx=0,vy=0,wait=1.4,dir=rnd(2)?1:-1,sp=0,over=0,rot=0;
+  const mv=(X,Y,id)=>{fin[id]??=Y<H/2?0:1;p[fin[id]]=clamp(X,pw/2,W-pw/2)};
+  return{down(X,Y,id){delete fin[id];mv(X,Y,id)},move(X,Y,id){if(id in fin)mv(X,Y,id)},up(id){delete fin[id]},step(dt){
+   if(over){over-=dt;if(over<=0){const w=sc[0]>sc[1]?0:1,i=[a,b][w];show(`<div class="mid"><div style="width:180px">${spr(i)}</div><h1>Gana ${N(i)}</h1><p>${sc[w]} a ${sc[1-w]}. Zumo de mandarina.</p></div>${btn('e','Sumar puntos')}`,{e(){end(win([i],2))}});t0=Date.now()+500;return}}
+   else if(wait>0){wait-=dt;if(wait<=0){sp=H*.5;const g=(Math.random()-.5)*1.1;vx=Math.sin(g)*sp;vy=Math.cos(g)*sp*dir}}
+   else{bx+=vx*dt;by+=vy*dt;rot+=vx*dt*.03;if(bx<18){bx=18;vx=Math.abs(vx)}if(bx>W-18){bx=W-18;vx=-Math.abs(vx)}
+    [0,1].forEach(s=>{const to=s?vy>0:vy<0,d=s?by-(py[1]-26):(py[0]+26)-by;if(to&&d>=0&&d<34&&Math.abs(bx-p[s])<pw/2+14){sp=Math.min(H*1.15,sp*1.07);const g=(bx-p[s])/(pw/2+14)*1.05;vx=Math.sin(g)*sp;vy=Math.cos(g)*sp*(s?-1:1);snd(s?440:560,.06)}});
+    if(by<-30||by>H+30){const s=by<0?1:0;sc[s]++;snd(880,.3,'triangle',.2);buzz(120);dir=s?-1:1;bx=W/2;by=H/2;vx=vy=0;wait=1;if(sc[s]==5)over=1}}
+   x.fillStyle='#24605c';x.fillRect(0,0,W,H/2);x.fillStyle='#c4183c';x.fillRect(0,H/2,W,H/2);x.setLineDash([14,12]);x.strokeStyle='#ffffff99';x.lineWidth=4;x.beginPath();x.moveTo(0,H/2);x.lineTo(W,H/2);x.stroke();x.setLineDash([]);
+   u.txt(sc[1],W/2,H*.68,90,'#ffffff66');x.save();x.translate(W/2,H*.32);x.rotate(Math.PI);u.txt(sc[0],0,0,90,'#ffffff66');x.restore();
+   [0,1].forEach(s=>{u.box(p[s]-pw/2,py[s]-10,pw,20,10,'#fffaf2');u.img([a,b][s],p[s],py[s]+(s?36:-36),50,s?0:Math.PI)});u.img(6,bx,by,46,rot)}}})}})},
+ car(){const ids=mix(next(Math.min(5,P.names.length)));show(`<div class="mid"><h2>Cada dedo en su calle</h2><div class="row" style="width:100%;flex-wrap:nowrap;gap:4px">${ids.map(i=>`<div>${spr(i)}<p style="font-size:14px;overflow-wrap:anywhere">${N(i)}</p></div>`).join('')}</div><p>De izquierda a derecha, en ese orden. Un solo dedo por persona: arrastrar no cuenta.</p></div>${btn('g','Dedos listos')}`,{g(){stage(u=>{
+  const {x,W,H}=u,n=ids.length,w=W/n,M=45,pr=ids.map(()=>0),wob=ids.map(()=>0),win1=[];let t=3.2,last=4,el=0,out=0;
+  return{down(X){if(t>0||out)return;const i=clamp(Math.floor(X/w),0,n-1);if(pr[i]>=M)return;pr[i]++;wob[i]=pr[i]%2?.25:-.25;if(pr[i]%4==0)snd(300+i*110,.03);if(pr[i]==M){win1.push(i);snd(900,.25,'triangle',.25);buzz(100);if(win1.length==Math.min(2,n))out=.9}},
+   step(dt){if(t>0){t-=dt;const c=Math.ceil(t);if(c!=last){last=c;snd(c>0?500:950,c>0?.1:.3)}}else el+=dt;if(!out&&el>25)out=.9;
+    if(out){out-=dt;if(out<=0){const o=[...win1,...ids.map((_,i)=>i).filter(i=>!win1.includes(i)).sort((a,b)=>pr[b]-pr[a])],f=ids[o[0]],s=ids[o[1]];show(`<div class="mid"><div style="width:180px">${spr(f)}</div><h1>Gana ${N(f)}</h1><p>${N(s)} llega en segundo lugar.</p></div>${btn('e','Sumar puntos')}`,{e(){end([...win([f],2),...win([s],1)])}});t0=Date.now()+900;return}}
+    const y0=H-150,y1=110;ids.forEach((id,i)=>{x.fillStyle=['#8f0c2b','#24605c','#5a1c56','#9c4a14','#3b5a1d'][i];x.fillRect(i*w,0,w+1,H);x.fillStyle='#ffffff22';for(let k=0;k<9;k++)x.fillRect(i*w+w/2-3,y1+k*(y0-y1)/9+10,6,24);u.box(i*w+5,H-104,w-10,94,18,'#ffffff2e');x.save();x.beginPath();x.rect(i*w,0,w,H);x.clip();x.font='800 14px Nunito,sans-serif';x.fillStyle='#fff';x.textAlign='center';x.fillText(P.names[id].trim()||'Primo '+(id+1),i*w+w/2,H-57,w-12);x.restore()});
+    for(let r=0;r<2;r++)for(let k=0;k<W/14;k++){x.fillStyle=(r+k)%2?'#fff':'#2b0716';x.fillRect(k*14,y1-44+r*14,14,14)}
+    ids.forEach((id,i)=>u.img(id,i*w+w/2,y0-(y0-y1)*pr[i]/M,Math.min(74,w*.95),wob[i]));
+    if(t>0)u.txt(Math.ceil(t),W/2,H*.42,150,'#ffd43b');else if(el<.8)u.txt('¡YA!',W/2,H*.42,110,'#ffd43b')}}})}})},
+ tab(){party('tab',TAB,([w,no])=>`<h1>${w}</h1><p style="margin-top:14px">No puedes decir</p><p class="big" style="font-size:24px;color:var(--red)">${no.split(', ').join('<br>')}</p>`,'Vas a describir palabras. Que nadie más vea la pantalla.')},
+ mim(){party('mim',MIM,w=>`<h1 style="font-size:36px">${w}</h1>`,'Ponte de pie, que te toca actuar. Deja el móvil a mano para marcar quién acierta.')},
+ tar(){party('tar',TAR,w=>`<h1 style="font-size:36px">${esc(w)}</h1>`,'Vas a tararear. Si no conoces una canción, pásala.')},
+ tro(){const gains=[],q=k=>{if(k>3)return end(gains);const [v,t,x]=draw('tro',TRO);
+  const h=`<p>Dato ${k} de 3</p><h1 style="font-size:32px">${t}</h1>`;
+  show(`<div class="mid">${h}<p>Pulgar arriba si es verdad y pulgar abajo si es trola.</p></div>${btn('g','Contar hasta tres')}${btn('c','Ya lo sabíamos, otro','b')}`,{c(){q(k)},g(){count(h,()=>show(`<div class="mid">${h}<p>Pulgares quietos. Nadie cambia.</p></div>${btn('s','Ver la respuesta')}`,{s(){tally(`<h1>${v=='V'?'¡Verdad!':'¡Trola!'}</h1><p>${t}</p><p><b>${x}</b></p>`,'¿Quién ha acertado?',all(),a=>{gains.push(...win(a,1));q(k+1)})}}))}})};q(1)},
+ dos(){const [g]=next(1),oth=all().filter(i=>i!=g);
+  show(`<div class="mid"><p>Le toca a</p><div style="width:150px">${spr(g)}</div><h1>${N(g)}</h1><div class="card"><p>Cuenta tres cosas sobre ti, numeradas. Dos son verdad y una es trola. Mejor si es algo que ni la familia sabe.</p></div></div>${btn('g','Ya las he contado')}`,{g(){
+   count('<h2>Uno, dos o tres dedos: ¿cuál es la trola?</h2>',()=>tally(`<h1>¡Votad!</h1><p>Y ahora ${N(g)} confiesa cuál era mentira.</p>`,'¿Quién la ha pillado?',oth,a=>end([...win(a,1),...(a.length<2?win([g],2):[])])))}})},
+ rel(){const goal=5+rnd(8),ord=mix(all()),res={};
+  const turn=k=>{if(k>=ord.length){const o=[...ord].sort((a,b)=>Math.abs(res[a]-goal)-Math.abs(res[b]-goal)),best=Math.abs(res[o[0]]-goal),w=o.filter(i=>Math.abs(res[i]-goal)==best);
+    return show(`<h2>Había que parar en ${goal} segundos</h2><div class="card col">${o.map(i=>`<div class="bar">${spr(i)}<strong>${N(i)}</strong><b>${res[i].toFixed(2).replace('.',',')}</b></div>`).join('')}</div><p>${w.map(N).join(' y ')} se lleva${w.length>1?'n':''} 2 puntos.</p>${btn('e','Sumar puntos')}`,{e(){end(win(w,2))}})}
+   const i=ord[k];hand(i,`Para el reloj cuando creas que han pasado <b>${goal} segundos</b>.`,'Poner en marcha',()=>{const T=performance.now();snd(600);
+    show(`<div class="mid"><h2>Cuenta hasta ${goal}</h2><p>El resto, a distraer a ${N(i)}.</p></div><button data-a="h" style="min-height:46vh;font-size:44px;font-family:'Titan One',Nunito,sans-serif">Parar</button>`,{h(){res[i]=Math.round((performance.now()-T)/10)/100;snd(300,.15);turn(k+1)}})})};turn(0)},
+ con(){const [g]=next(1),oth=all().filter(i=>i!=g),gains=[];
+  const q=k=>{if(k>3)return end(gains);let e=draw('con',CON).split(';');
+   const see=()=>show(`<p>Dilema ${k} de 3</p><div class="mid"><h2>${N(g)}, ¿con cuál te quedas?</h2><p>Elige sin que te vean y sin poner caras.</p></div>${btn('p" data-v="0',e[0])}${btn('p" data-v="1',e[1])}${btn('c','Otro dilema','b')}`,{c(){e=draw('con',CON).split(';');see()},p(v){
+    const h=`<h2>¿Qué ha elegido ${N(g)}?</h2><div class="card col" style="width:100%"><p><b>Un dedo:</b> ${e[0]}</p><p><b>Dos dedos:</b> ${e[1]}</p></div>`;
+    show(`<div class="mid">${h}<p>Enseñad la pantalla a todo el mundo.</p></div>${btn('g','Contar hasta tres')}`,{g(){count(h,()=>show(`<div class="mid">${h}<p>Dedos quietos.</p></div>${btn('s','Ver la respuesta')}`,{s(){tally(`<p>${N(g)} ha elegido</p><h1>${e[v]}</h1>`,'¿Quién ha acertado?',oth,a=>{gains.push(...win(a,1));q(k+1)})}}))}})}});see()};
+  hand(g,'Vas a elegir en secreto. Que nadie mire.','Ver el dilema',()=>q(1))},
+ ray(){const gains=[],ls=mix([...'ABCLMPST']),q=k=>{if(k>5)return end(gains);
+  show(`<div class="mid"><p>Tanda ${k} de 5</p><h1>¿Preparados?</h1></div>`);
+  later(()=>{const c=draw('ray',REL);snd(900,.15);show(`<div class="mid"><p>Tanda ${k} de 5</p><h2>${c}</h2><p>que empiece por</p><p class="big" style="font-size:130px;color:var(--lemon)">${ls[k-1]}</p></div><p>¿Quién lo ha dicho antes?</p>${pick(all())}${btn('n','Nadie, siguiente','b')}`,{p(v){gains.push(...win([v],1));q(k+1)},n(){q(k+1)}})},1200+rnd(1600))};q(1)},
+ imp(){
+  const [cat,w]=draw('imp',IMP),bad=rnd(P.names.length),ord=mix(all());
+  const pass=k=>{ if(k>=ord.length)return talk(); const i=ord[k];
+   show(`<div class="mid"><p>Pasa el móvil a</p><div style="width:150px">${spr(i)}</div><h1>${N(i)}</h1><p>Que no mire nadie más.</p></div>${btn('s','Ver mi palabra')}`,{s(){
+    show(`<div class="mid"><div class="card" style="width:100%"><p>${i==bad?'Eres':'La palabra es'}</p><h1 style="margin:10px 0">${i==bad?'El impostor':w}</h1><p>${i==bad?`Pista: la categoría es «${cat}». Disimula.`:`Categoría: ${cat}`}</p></div></div>${btn('h','Ocultar y pasar')}`,{h(){pass(k+1)}})}})};
+  const talk=()=>show(`<div class="mid"><h1>Una palabra cada uno</h1><p>Empieza <b>${N(ord[rnd(ord.length)])}</b> y seguís en círculo, dos vueltas. Después, señalad a la vez a quien creáis que miente.</p></div><p><b>¿A quién habéis votado?</b> Si hay empate, volved a señalar.</p>${pick(all())}`,{p(v){
+    const ok=v==bad;buzz(80);
+    show(`<div class="mid"><div style="width:160px">${spr(bad)}</div><h1>${ok?'¡Pillado!':'¡Se ha escapado!'}</h1><p>El impostor era <b>${N(bad)}</b>.${ok?` Le queda una bala: si adivina la palabra ahora, se lleva 2 puntos.`:` La palabra era «${w}».`}</p></div>${ok?`<div class="row">${btn('y','La adivina')}${btn('n','No la adivina')}</div>${btn('w','Comprobar la palabra','b')}`:btn('e','Sumar puntos')}`,
+    {w(_,b){b.textContent='Era «'+w+'»'},y(){end([...win(all().filter(i=>i!=bad),1),...win([bad],2)])},n(){end(win(all().filter(i=>i!=bad),1))},e(){end(win([bad],3))}})}});
+  pass(0);
+ },
+ bom(){
+  const [f]=next(1);let c=draw('bom',BOM);
+  const pre=()=>show(`<div class="mid"><p>Empieza ${N(f)}. La categoría es</p><h1>${c}</h1></div>${btn('g','Encender la mecha')}${btn('c','Otra categoría','b')}`,{c(){c=draw('bom',BOM);pre()},g(){
+   const T=Date.now(),D=18000+rnd(27000);
+   show(`<div class="mid"><svg class="bomb" viewBox="0 0 200 200" aria-hidden="true"><path d="M128 48q14-34 44-22" stroke="#f6e3bd" stroke-width="7" fill="none"/><path d="M172 4l6 14 15-4-8 13 11 11-15 2-3 15-11-11-14 6 5-15-11-10 15-3z" fill="#ffd43b"/><circle cx="96" cy="118" r="74" fill="#2b0716"/><path d="M156 74c28 60-10 118-60 118-22 0-42-10-55-26 60 14 108-24 115-92z" fill="#12020a"/><rect x="108" y="34" width="38" height="26" rx="5" transform="rotate(28 127 47)" fill="#4a1a30"/><ellipse cx="62" cy="84" rx="16" ry="9" transform="rotate(-40 62 84)" fill="#7a3f58"/><circle cx="74" cy="116" r="9" fill="#fff"/><circle cx="116" cy="116" r="9" fill="#fff"/><circle cx="76" cy="118" r="4"/><circle cx="114" cy="118" r="4"/><path d="M76 146q19-16 38 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></svg><h2>${c}</h2><p>Dilo y pásalo.</p></div>`);
+   const tick=()=>{const q=(Date.now()-T)/D;if(q>=1){snd(70,.9,'sawtooth',.4);snd(45,1.1,'square',.4);buzz([300,80,400]);
+     show(`<div class="mid"><h1 style="font-size:72px">¡BUM!</h1><p>¿Quién tenía el móvil en la mano?</p></div>${pick(all())}`,{p(v){end(win(all().filter(i=>i!=v),1))}});return}
+    snd(q>.75?950:700,.04);later(tick,Math.max(130,800-620*q))};tick()}});
+  pre();
+ },
+ sen(){
+  const gains=[];
+  const q=k=>{if(k>3)return end(gains);const s=draw('sen',SEN);
+   const ask=n=>show(`<p>Pregunta ${k} de 3</p><div class="mid"><p>¿Quién de la mesa…</p><h1 style="font-size:38px">${s}?</h1>${n?`<p class="big" style="font-size:96px;color:var(--lemon)">${n}</p>`:''}</div>${n?'':btn('g','Contar hasta tres')+btn('c','Otra pregunta','b')}`,{g(){ask(3);run(3)},c(){q(k)}});
+   const run=n=>{if(!n){snd(900,.25);buzz(150);return who()}ask(n);snd(500);later(()=>run(n-1),850)};
+   const sel=new Set();
+   const who=()=>show(`<p>Pregunta ${k} de 3</p><div class="mid"><h1>¡Señalad!</h1><p>¿Quién de la mesa ${s}?</p></div><p>Marcad a quienes han señalado a la persona más votada. Si hay empate, valen todos los empatados.</p>${pick(all(),sel)}${btn('ok','Siguiente')}`,{p(v,b){sel.has(v)?sel.delete(v):sel.add(v);b.setAttribute('aria-pressed',sel.has(v))},ok(){gains.push(...win([...sel],1));save();q(k+1)}});
+   ask(0)};
+  q(1);
+ },
+ ter(){
+  const [g]=next(1),goal=8+rnd(85),ord=mix(all().filter(i=>i!=g)),pos={};let e=draw('ter',TER).split(';');
+  const track=(on,extra={})=>`<div class="card"><div class="ends"><span>${e[0]}</span><span>${e[1]}</span></div><div class="tr"><div class="rail"></div>${on?`<div class="goal" style="left:${goal}%"></div>`:''}${Object.entries({...pos,...extra}).map(([i,v])=>`<span id="k${i}" style="left:${v}%">${spr(+i)}</span>`).join('')}</div>`;
+  const see=()=>show(`<h2>${N(g)}, da una pista</h2>${track(1)}</div><p>Di en alto una cosa que caiga justo en la marca oscura. Por ejemplo, una comida, un plan o una persona famosa. Sin números ni explicaciones.</p><div class="mid"></div>${btn('h','Pista dicha, ocultar')}${btn('c','Cambiar los extremos','b')}`,{h(){turn(0)},c(){e=draw('ter',TER).split(';');see()}});
+  const turn=k=>{if(k>=ord.length)return res();const i=ord[k];
+   show(`<p>La pista es de ${N(g)}</p><h2>${N(i)}, coloca tu muñeco</h2>${track(0,{[i]:50})}<input type="range" id="sl" min="0" max="100" value="50" aria-label="Posición"></div><p>No puedes ponerte encima de nadie. Se admiten risas, no consejos.</p><div class="mid"></div>${btn('ok','Aquí')}`,{ok(){let v=+$('#sl').value;const st=v<50?1:-1;while(Object.values(pos).includes(v))v+=st;pos[i]=v;turn(k+1)}});
+   $('#sl').oninput=ev=>$('#k'+i).style.left=ev.target.value+'%'};
+  const res=()=>{const d=i=>Math.abs(pos[i]-goal),b=Math.min(...ord.map(d)),w=ord.filter(i=>d(i)==b),hit=b<=8;
+   show(`<h2>${w.map(N).join(' y ')} ${w.length>1?'son quienes más se acercan':'se acerca más'}</h2>${track(1)}</div><p>${hit?`Ha caído en la zona, así que ${N(g)} también suma 2 por la pista.`:`Nadie ha caído en la zona. ${N(g)}, esa pista hay que explicarla.`}</p><div class="mid"></div>${btn('e','Sumar puntos')}`,{e(){end([...win(w,2),...(hit?win([g],2):[])])}})};
+  show(`<div class="mid"><p>Da la pista</p><div style="width:150px">${spr(g)}</div><h1>${N(g)}</h1><p>Que el resto no mire la pantalla.</p></div>${btn('s','Ver el punto secreto')}`,{s:see});
+ },
+ due(){
+  const [a,b]=next(2),sc=[0,0],no=['AY','YO','¡NO!','YEMA','¡VA!','YOGA','CASI','¡JA!','¡YE!'];
+  const fight=()=>{
+   show(`<div class="duel" id="d">${[a,b].map((i,s)=>`<div data-s="${s}">${spr(i)}<strong>${N(i)}: ${sc[s]}</strong><span class="big">…</span></div>`).join('')}</div>`);
+   const hs=[...document.querySelectorAll('#d>div')],put=t=>hs.forEach(h=>h.querySelector('.big').textContent=t);
+   let go=false,done=false,armed=false,left=1+rnd(5);
+   later(()=>{armed=true},900);
+   const step=()=>{if(done)return;if(left--){let w=no[rnd(no.length)];put(w);snd(400,.05);later(step,650+rnd(1100))}else{go=true;put('¡YA!');hs.forEach(h=>h.classList.add('go'));snd(1000,.15)}};
+   later(step,1300+rnd(1200));
+   $('#d').onpointerdown=ev=>{ev.preventDefault();const h=ev.target.closest('[data-s]');if(!h||done||!armed)return;done=true;const s=+h.dataset.s,w=go?s:1-s;sc[w]++;buzz(60);
+    hs[w].querySelector('.big').textContent='¡Punto!';hs[1-w].querySelector('.big').textContent=go?'Tarde':'¡Pronto!';hs.forEach((x,j)=>x.classList.toggle('go',j==w));hs.forEach((x,j)=>x.querySelector('strong').textContent=P.names[[a,b][j]]+': '+sc[j]);
+    later(()=>{if(sc[w]==2){const i=[a,b][w];show(`<div class="mid"><div style="width:180px">${spr(i)}</div><h1>Gana ${N(i)}</h1><p>${sc[w]} a ${sc[1-w]}. Dedos de oro.</p></div>${btn('e','Sumar puntos')}`,{e(){end(win([i],2))}})}else fight()},1700)}};
+  show(`<div class="mid"><div class="row" style="align-items:center;width:100%"><div>${spr(a)}<h2>${N(a)}</h2></div><p class="big" style="flex:0;font-size:30px;color:var(--lemon)">contra</p><div>${spr(b)}<h2>${N(b)}</h2></div></div><p>Dejad el móvil plano entre los dos. ${N(a)} juega arriba y ${N(b)} abajo.</p></div>${btn('g','Dedos listos')}`,{g:fight});
+ }
+};
+const start=d=>{let s=d?.names?d:null;if(!s)try{s=JSON.parse(localStorage.getItem('primo1'))}catch{}if(s?.names)P={...P,...s};if(P.v!==4){P.v=4;if(P.on)P.queue=[...P.queue.slice(0,P.r),...build(Math.max(0,P.len-P.r))]}P.on?(P.r>=P.len?board():intro()):home()};
+window.claude?.hot?.snapshot?.(()=>P);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script></body></html>
