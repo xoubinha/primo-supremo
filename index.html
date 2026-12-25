@@ -51,6 +51,7 @@ svg.s{overflow:visible}
 details{background:var(--deep);border-radius:16px;padding:0 14px}summary{min-height:48px;display:flex;align-items:center;font-weight:800;cursor:pointer}
 summary::after{content:"+";margin-left:auto;font-size:24px}details[open] summary::after{content:"−"}
 .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:14px}.games button{min-height:48px;padding:6px 8px;font-size:15px;background:none;color:#fff;box-shadow:inset 0 0 0 2px #d9869a;overflow-wrap:anywhere}.games button[aria-pressed=true]{background:var(--mint);color:var(--ink);box-shadow:none}
+.games.all{padding:0}.games.all button{display:flex;align-items:center;gap:8px;text-align:left;min-height:60px;background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--deep)}.games.all svg{width:38px;height:38px;flex:none}.games.all small{display:block;color:var(--red);font-size:13px}
 .adj{display:flex;gap:6px}.adj button{min-height:44px;width:44px;padding:0;background:#f0dfd0;box-shadow:none}
 .duel{position:fixed;inset:0;display:grid;grid-template-rows:1fr 1fr;touch-action:none;user-select:none;-webkit-user-select:none}
 .duel>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:var(--red)}
@@ -238,8 +239,16 @@ m.addEventListener('input',e=>{if(e.target.dataset.n){P.names[e.target.dataset.n
 
 function intro(){
  const k=P.queue[P.r],g=G[k];
- show(`<p>Ronda ${P.r+1} de ${P.len}</p><div class="mid"><div style="width:min(52vw,210px)">${spr(g[1])}</div><h1>${g[0]}</h1><div class="card col"><p>${g[2]}</p><p><b>${g[3]}</b></p></div></div>${btn('go','¡Vamos!')}<div class="row">${btn('skip','Cambiar de juego','b')}${btn('pts','Ver puntos','b')}</div>`,
- {go(){snd(520);play[k]()},skip(){P.times[k]=(P.times[k]||0)+1;P.queue[P.r]=build(2).find(x=>x!=k)||k;save();intro()},pts(){board([],true)}});
+ show(`<p>Ronda ${P.r+1} de ${P.len}</p><div class="mid"><div style="width:min(52vw,210px)">${spr(g[1])}</div><h1>${g[0]}</h1><div class="card col"><p>${g[2]}</p><p><b>${g[3]}</b></p></div></div>${btn('go','¡Vamos!')}<div class="row">${btn('skip','Elegir otro juego','b')}${btn('pts','Ver puntos','b')}</div>`,
+ {go(){snd(520);play[k]()},skip:chooser,pts(){board([],true)}});
+}
+/* Elegir a mano cualquiera de los juegos para esta ronda */
+function chooser(){
+ const cur=P.queue[P.r],done=P.queue.slice(0,P.r),ks=Object.keys(G),ok=k=>k!=cur&&!(k=='mis'&&P.mis);
+ const set=k=>{const j=P.queue.indexOf(k,P.r+1);if(j>0&&cur!='mis')P.queue[j]=cur;P.queue[P.r]=k;save();intro()};
+ const list=(t,a)=>`<h2 style="font-size:26px">${t}</h2><div class="games all">${a.filter(ok).map(k=>`<button data-a="p" data-v="${ks.indexOf(k)}">${spr(G[k][1])}<span>${G[k][0]}${done.includes(k)?'<small>Ya jugado</small>':''}</span></button>`).join('')}</div>`;
+ show(`<h1 style="font-size:38px">Elige el juego</h1>${btn('r','Sorpréndenos')}${list('De mesa',ks.filter(k=>!VG.includes(k)))}${list('Videojuegos',VG)}${btn('b','Volver sin cambiar','b start')}`,
+ {p(n){set(ks[n])},b(){intro()},r(){const o=mix(live().filter(ok)),n=k=>done.filter(x=>x==k).length;o.sort((a,b)=>n(a)-n(b));set(o[0]||cur)}});
 }
 const win=(ids,n,msg)=>{ids.forEach(i=>P.pts[i]+=n);return ids.map(i=>[i,n])};
 function end(gains){const k=P.queue[P.r];P.times[k]=(P.times[k]||0)+1;P.r++;save();snd(660,.12,'triangle',.2);later(()=>snd(880,.2,'triangle',.2),120);board(gains)}
