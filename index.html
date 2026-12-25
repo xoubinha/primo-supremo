@@ -59,6 +59,8 @@ svg.s{overflow:visible}
 details{background:var(--deep);border-radius:16px;padding:0 14px}summary{min-height:48px;display:flex;align-items:center;font-weight:800;cursor:pointer}
 summary::after{content:"+";margin-left:auto;font-size:24px}details[open] summary::after{content:"−"}
 .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:14px}.games button{min-height:48px;padding:6px 8px;font-size:15px;background:none;color:#fff;box-shadow:inset 0 0 0 2px #d9869a;overflow-wrap:anywhere}.games button[aria-pressed=true]{background:var(--mint);color:var(--ink);box-shadow:none}
+.inst summary{gap:12px;line-height:1.25;padding:8px 0}.inst img{width:40px;height:40px;border-radius:10px;flex:none}
+.inst ol{margin:0;padding:0 0 4px 22px}.inst li{margin:8px 0}.inst p,.inst h3{margin:0 0 10px}.inst h3{font-size:17px}.inst .tip{font-size:15px;padding-bottom:4px}.inst button{width:100%;margin-bottom:14px}.inst svg{width:20px;height:20px;vertical-align:-4px}
 .games.all{padding:0}.games.all button{display:flex;align-items:center;gap:8px;text-align:left;min-height:60px;background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--deep)}.games.all svg{width:38px;height:38px;flex:none}.games.all small{display:block;color:var(--red);font-size:13px}
 .adj{display:flex;gap:6px}.adj button{min-height:44px;width:44px;padding:0;background:#f0dfd0;box-shadow:none}
 .duel{position:fixed;inset:0;display:grid;grid-template-rows:1fr 1fr;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -224,16 +226,30 @@ let ac;const snd=(f,d=.08,type='square',v=.12)=>{try{ac=ac||new AudioContext();a
 const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
 
 const mode=()=>{const l=live().sort().join(),v=[...VG].sort().join(),t=Object.keys(G).filter(k=>!VG.includes(k)).sort().join();return !P.off.length?0:l==v?1:l==t?2:-1};
+/* Instalar como app: solo en el navegador, nunca dentro de la app ya instalada ni incrustado */
+let askInstall=null,installed=false;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();askInstall=e;const b=$('#ib');if(b)b.hidden=false});
+addEventListener('appinstalled',()=>{installed=true;askInstall=null;$('.inst')?.remove()});
+const installBox=()=>{
+ if(installed||self!==top||navigator.standalone||matchMedia('(display-mode: standalone)').matches)return '';
+ const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),andr=/Android/.test(ua);
+ const share='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9H6v12h12V9h-2M12 15V3M8.500 6L12 2.500 15.500 6"/></svg>';
+ const I=`<ol><li>Abre esta página en <b>Safari</b>.</li><li>Toca <b>Compartir</b> ${share}. Si no lo ves, está dentro del botón de los tres puntos.</li><li>Baja y elige <b>Añadir a pantalla de inicio</b>.</li><li>Toca <b>Añadir</b>.</li></ol>`;
+ const A=`<button id="ib" data-a="inst" ${askInstall?'':'hidden'}>Instalar ahora</button><ol><li>Abre esta página en <b>Chrome</b>.</li><li>Toca el menú de los <b>tres puntos</b>, arriba a la derecha.</li><li>Elige <b>Añadir a pantalla de inicio</b> o <b>Instalar aplicación</b>.</li><li>Confirma y listo.</li></ol>`;
+ return `<details class="inst"><summary><img src="icons/icon-192.png?v=3" alt=""><span>Instala Primo Supremo como app en tu móvil</span></summary>${ios?I:andr?A:`<p>Abre esta página en el móvil y sigue estos pasos.</p><h3>En iPhone</h3>${I}<h3>En Android</h3>${A}`}<p class="tip">Tendrás la gamba en la pantalla de inicio y el juego a pantalla completa. Hace falta internet para jugar.</p></details>`;
+};
 function home(){
  const bulbs=Array.from({length:13},(_,i)=>{const x=i*50,y=22+16*Math.abs(Math.sin(i*1.05));return `<circle cx="${x}" cy="${y+9}" r="7" fill="${['#ffd43b','#ff7a59','#bfe8df'][i%3]}"/><circle cx="${x}" cy="${y+9}" r="15" fill="#fff" opacity=".12"/>`}).join('');
  show(`<div class="hero"><svg viewBox="0 0 600 290" preserveAspectRatio="xMidYMax slice"><path d="M0 22Q75 60 150 30T300 30T450 30T600 24" stroke="#1a0a2c" stroke-width="3" fill="none"/>${bulbs}<path d="M0 214Q300 176 600 214V290H0z" fill="#fffaf2"/><path d="M0 232Q300 194 600 232V290H0z" fill="#c4183c"/><ellipse cx="300" cy="258" rx="270" ry="24" fill="#8f0c2b"/><ellipse cx="300" cy="250" rx="270" ry="24" fill="#fff"/><ellipse cx="300" cy="248" rx="236" ry="17" fill="#e9dccf"/></svg><div class="gang">${all().map(i=>`<span>${spr(i)}</span>`).join('')}</div></div>
  <div><h1>Primo Supremo</h1><p style="margin-top:6px">34 minijuegos, un marcador y un castigo para quien quede último.</p></div>
+ ${installBox()}
  <div class="names">${all().map(i=>`<label>${spr(i)}<input id="n${i}" data-n="${i}" maxlength="12" autocomplete="off" aria-label="Nombre ${i+1}" value="${esc(P.names[i])}"></label>`).join('')}</div>
  <div class="row">${P.names.length>3?btn('less','Quitar a uno','b'):''}${P.names.length<8?btn('more','Añadir a alguien','b'):''}</div>
  <div class="row seg">${[[5,'5 rondas'],[10,'10 rondas'],[15,'15 rondas'],[20,'20 rondas']].map(([n,t])=>`<button data-a="len" data-v="${n}" aria-pressed="${P.len==n}">${t}</button>`).join('')}</div>
  <div class="row seg">${['Todo','Videojuegos','De mesa'].map((t,i)=>`<button data-a="mode" data-v="${i}" aria-pressed="${mode()==i}">${t}</button>`).join('')}</div>
  <details><summary><span>Juegos activos: <span id="cnt">${live().length}</span> de ${Object.keys(G).length}</span></summary><div class="games">${Object.entries(G).map(([k,g],i)=>`<button data-a="tog" data-v="${i}" aria-pressed="${!P.off.includes(k)}">${g[0]}</button>`).join('')}</div></details>
  ${btn('go','Empezar','start')}`,{
+  async inst(){const e=askInstall;if(!e)return;askInstall=null;$('#ib').hidden=true;e.prompt()},
   less(){for(const k of['names','pts','turn'])P[k].pop();save();home()},
   more(){P.names.push('Primo '+(P.names.length+1));P.pts.push(0);P.turn.push(0);save();home()},
   len(n){const y=scrollY;P.len=n;save();home();scrollTo(0,y)},
