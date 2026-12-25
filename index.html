@@ -242,13 +242,20 @@ function intro(){
  show(`<p>Ronda ${P.r+1} de ${P.len}</p><div class="mid"><div style="width:min(52vw,210px)">${spr(g[1])}</div><h1>${g[0]}</h1><div class="card col"><p>${g[2]}</p><p><b>${g[3]}</b></p></div></div>${btn('go','¡Vamos!')}<div class="row">${btn('skip','Elegir otro juego','b')}${btn('pts','Ver puntos','b')}</div>`,
  {go(){snd(520);play[k]()},skip:chooser,pts(){board([],true)}});
 }
-/* Elegir a mano cualquiera de los juegos para esta ronda */
+/* Elegir a mano uno de los juegos activos para esta ronda */
 function chooser(){
- const cur=P.queue[P.r],done=P.queue.slice(0,P.r),ks=Object.keys(G),ok=k=>k!=cur&&!(k=='mis'&&P.mis);
+ const cur=P.queue[P.r],done=P.queue.slice(0,P.r),ks=Object.keys(G),ok=k=>k!=cur&&!P.off.includes(k)&&!(k=='mis'&&P.mis),any=ks.some(ok);
  const set=k=>{const j=P.queue.indexOf(k,P.r+1);if(j>0&&cur!='mis')P.queue[j]=cur;P.queue[P.r]=k;save();intro()};
- const list=(t,a)=>`<h2 style="font-size:26px">${t}</h2><div class="games all">${a.filter(ok).map(k=>`<button data-a="p" data-v="${ks.indexOf(k)}">${spr(G[k][1])}<span>${G[k][0]}${done.includes(k)?'<small>Ya jugado</small>':''}</span></button>`).join('')}</div>`;
- show(`<h1 style="font-size:38px">Elige el juego</h1>${btn('r','Sorpréndenos')}${list('De mesa',ks.filter(k=>!VG.includes(k)))}${list('Videojuegos',VG)}${btn('b','Volver sin cambiar','b start')}`,
- {p(n){set(ks[n])},b(){intro()},r(){const o=mix(live().filter(ok)),n=k=>done.filter(x=>x==k).length;o.sort((a,b)=>n(a)-n(b));set(o[0]||cur)}});
+ const list=(t,a)=>!a.some(ok)?'':`<h2 style="font-size:26px">${t}</h2><div class="games all">${a.filter(ok).map(k=>`<button data-a="p" data-v="${ks.indexOf(k)}">${spr(G[k][1])}<span>${G[k][0]}${done.includes(k)?'<small>Ya jugado</small>':''}</span></button>`).join('')}</div>`;
+ show(`<h1 style="font-size:38px">Elige el juego</h1>${any?btn('r','Sorpréndenos'):'<div class="card"><p>No hay más juegos activos para cambiar. Activa alguno y podrás elegirlo.</p></div>'}${list('De mesa',ks.filter(k=>!VG.includes(k)))}${list('Videojuegos',VG)}${btn('a','Cambiar juegos activos','b')}${btn('b','Volver sin cambiar','b start')}`,
+ {p(n){set(ks[n])},b(){intro()},a:actives,r(){const o=mix(live().filter(ok)),n=k=>done.filter(x=>x==k).length;o.sort((a,b)=>n(a)-n(b));set(o[0]||cur)}});
+}
+/* Activar o quitar juegos a mitad de partida: rehace las rondas que quedan */
+function actives(){
+ const ks=Object.keys(G),was=P.off.join(),group=(t,vg)=>`<h2 style="font-size:26px">${t}</h2><div class="games" style="padding:0">${ks.map((k,i)=>VG.includes(k)!=vg?'':`<button data-a="t" data-v="${i}" aria-pressed="${!P.off.includes(k)}">${G[k][0]}</button>`).join('')}</div>`;
+ show(`<h1 style="font-size:38px">Juegos activos</h1><p>Los claros pueden salir. Tiene que quedar al menos uno.</p>${group('De mesa',false)}${group('Videojuegos',true)}${btn('ok','Listo','start')}`,
+ {t(n,b){const k=ks[n],off=P.off.includes(k);if(!off&&live().length<2)return;P.off=off?P.off.filter(x=>x!=k):[...P.off,k];save();b.setAttribute('aria-pressed',off)},
+  ok(){if(P.off.join()!=was)P.queue=[...P.queue.slice(0,P.r+1),...build(P.len-P.r-1)];save();chooser()}});
 }
 const win=(ids,n,msg)=>{ids.forEach(i=>P.pts[i]+=n);return ids.map(i=>[i,n])};
 function end(gains){const k=P.queue[P.r];P.times[k]=(P.times[k]||0)+1;P.r++;save();snd(660,.12,'triangle',.2);later(()=>snd(880,.2,'triangle',.2),120);board(gains)}
